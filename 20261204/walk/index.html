@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk1-->
+<title>2026 IAA 年會・步行引導動畫｜高鐵台中站 → 臻愛花園飯店</title>
+<meta name="description" content="IAA 第四屆第一次會員大會步行引導：跟著「IAA會員大會」旗幟，從台中高鐵 1 樓 7 號出口走到臻愛花園飯店。">
+<style>
+:root{--mag:#B31C83;--navy:#17285A;--org:#D45824;--lime:#BCCA29;--paper:#FFFBF3;--line:#EFE6D6;--ink:#17285A}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#EAF1F4;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.glass{background:rgba(255,251,243,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 10px 28px rgba(23,40,90,.16)}
+#top{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+#top h1{margin:0;font-size:15px;line-height:1.25}#top h1 small{display:block;font-weight:600;font-size:12px;color:#5A6178;margin-top:2px}
+#top a{font-size:12px;font-weight:700;color:var(--mag);text-decoration:none;white-space:nowrap}
+#cap{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));border-radius:16px;padding:10px 14px;z-index:5;max-width:560px;margin:0 auto}
+#cap b{display:block;font-size:15px}#cap span{font-size:12.5px;color:#5A6178;line-height:1.5}
+#bar{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));border-radius:16px;padding:8px 10px;display:flex;gap:8px;align-items:center;z-index:5;max-width:560px;margin:0 auto}
+button{font:700 13px inherit;font-family:inherit;min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:0 12px;cursor:pointer}
+button.p{background:var(--mag);color:#fff;border-color:var(--mag)}button[aria-pressed=true]{background:var(--navy);color:#fff}
+#prog{flex:1;height:8px;border-radius:99px;background:#E7DFCF;overflow:hidden;min-width:60px}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--org),var(--mag))}
+#dist{font:700 12px ui-monospace,Menlo,monospace;min-width:74px;text-align:right}
+#attr{position:fixed;right:6px;top:calc(72px + env(safe-area-inset-top));font-size:10px;color:#6b6b6b;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;z-index:4}
+#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;background:#EAF1F4;z-index:9}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="load">載入地圖與動畫中…</div>
+<div id="top" class="glass"><h1>2026 IAA 年會・步行引導<small>台中高鐵 1 樓 7 號出口 → 臻愛花園飯店（約 800 公尺・步行約 11 分鐘）</small></h1><a href="../">返回年會頁</a></div>
+<div id="attr">地圖 © OpenStreetMap contributors</div>
+<div id="cap" class="glass"><b id="ct">在 7 號出口集合</b><span id="cs">跟著「IAA會員大會」旗幟走，不用自己找路。</span></div>
+<div id="bar" class="glass"><button id="pl" class="p" aria-label="播放或暫停">⏸</button><button id="rp" aria-label="重播">↺</button><button id="sp" aria-label="速度">1×</button><button id="cm" aria-label="視角">跟隨</button><div id="prog"><i id="pi"></i></div><div id="dist">0 / 798 m</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+/* 路線：OSM 步行路網估算（routing.openstreetmap.de），7 號出口實際位置以現場為準 */
+const ROUTE=[[120.615743,24.112004],[120.615812,24.112813],[120.615813,24.112828],[120.615744,24.112833],[120.615789,24.113346],[120.615688,24.113353],[120.615698,24.113457],[120.615729,24.11348],[120.615732,24.113547],[120.615717,24.113575],[120.615731,24.113705],[120.615738,24.113729],[120.615756,24.11375],[120.615749,24.113791],[120.615737,24.113805],[120.615723,24.113819],[120.615715,24.113836],[120.615726,24.113842],[120.615733,24.113889],[120.615744,24.113997],[120.615753,24.114082],[120.615741,24.114085],[120.615731,24.114091],[120.615726,24.114099],[120.615724,24.114108],[120.615771,24.114633],[120.615774,24.114667],[120.615896,24.116011],[120.615905,24.116042],[120.615927,24.116066],[120.615904,24.116087],[120.615911,24.11615],[120.615918,24.116244],[120.615924,24.116312],[120.615768,24.116324],[120.615716,24.116331],[120.615629,24.116369],[120.6156,24.116387],[120.614767,24.116898],[120.614736,24.116917],[120.614446,24.117095],[120.614438,24.117104],[120.614433,24.117115],[120.614435,24.117127],[120.61444,24.117137],[120.614891,24.117818],[120.61503,24.118019]];
+const HOTEL=[120.6154277,24.1177889];
+const LON0=120.6158,LAT0=24.1120,KX=111320*Math.cos(LAT0*Math.PI/180),KZ=110574;
+const P=(lon,lat)=>new THREE.Vector3((lon-LON0)*KX,0,-(lat-LAT0)*KZ);
+const pts=ROUTE.map(c=>P(c[0],c[1])),cum=[0];
+for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+pts[i].distanceTo(pts[i-1]));
+const L=cum[cum.length-1];
+function at(s){s=Math.max(0,Math.min(L,s));let i=1;while(i<cum.length-1&&cum[i]<s)i++;const a=pts[i-1],b=pts[i],t=(s-cum[i-1])/Math.max(1e-6,cum[i]-cum[i-1]);const p=a.clone().lerp(b,t);const d=b.clone().sub(a).setY(0).normalize();return{p,d}}
+
+const cv=document.getElementById('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.background=new THREE.Color(0xEAF1F4);S.fog=new THREE.Fog(0xEAF1F4,260,900);
+const cam=new THREE.PerspectiveCamera(50,1,1,3000);
+S.add(new THREE.HemisphereLight(0xffffff,0xb9c7a0,.95));const sun=new THREE.DirectionalLight(0xfff1d6,.7);sun.position.set(-120,220,80);S.add(sun);
+const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.05;ctl.minDistance=20;ctl.maxDistance=1400;
+function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+
+/* ---- 底圖：OSM 圖磚（載入失敗則退回純色地面） ---- */
+const bg=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshLambertMaterial({color:0xDDE7C8}));bg.rotation.x=-Math.PI/2;bg.position.y=-.5;S.add(bg);
+const Z=18,n=2**Z,tx=lon=>(lon+180)/360*n,ty=lat=>(1-Math.log(Math.tan(lat*Math.PI/180)+1/Math.cos(lat*Math.PI/180))/Math.PI)/2*n;
+const t2lon=x=>x/n*360-180,t2lat=y=>Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI;
+const x0=Math.floor(tx(120.6115)),x1=Math.floor(tx(120.6195)),y0=Math.floor(ty(24.1196)),y1=Math.floor(ty(24.1100));
+function loadTiles(){return new Promise(res=>{const W=x1-x0+1,H=y1-y0+1,cvs=document.createElement('canvas');cvs.width=W*256;cvs.height=H*256;const g=cvs.getContext('2d');g.fillStyle='#e8efd8';g.fillRect(0,0,cvs.width,cvs.height);let left=W*H,ok=0;
+ const done=()=>{if(--left>0)return;if(!ok)return res(null);const tex=new THREE.CanvasTexture(cvs);tex.anisotropy=8;const a=P(t2lon(x0),t2lat(y0)),b=P(t2lon(x1+1),t2lat(y1+1));
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(b.x-a.x,b.z-a.z),new THREE.MeshBasicMaterial({map:tex}));m.rotation.x=-Math.PI/2;m.position.set((a.x+b.x)/2,0,(a.z+b.z)/2);S.add(m);res(m)};
+ for(let x=x0;x<=x1;x++)for(let y=y0;y<=y1;y++){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{g.drawImage(im,(x-x0)*256,(y-y0)*256);ok++;done()};im.onerror=done;im.src=`https://tile.openstreetmap.org/${Z}/${x}/${y}.png`}
+ setTimeout(()=>{},0)})}
+
+/* ---- 路線 ---- */
+const rm=new THREE.MeshBasicMaterial({color:0xD45824,transparent:true,opacity:.9});
+for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],len=a.distanceTo(b);if(len<.05)continue;const m=new THREE.Mesh(new THREE.BoxGeometry(3.4,.3,len+3.2),rm);m.position.copy(a.clone().add(b).multiplyScalar(.5)).setY(.5);m.lookAt(b.x,.5,b.z);S.add(m)}
+const dotM=new THREE.MeshBasicMaterial({color:0xFFF3E0});for(let s=6;s<L;s+=12){const q=at(s);const m=new THREE.Mesh(new THREE.CylinderGeometry(.7,.7,.2,8),dotM);m.position.copy(q.p).setY(.75);S.add(m)}
+
+/* ---- 低多邊形小人（會務群島風格） ---- */
+const mat=(c)=>new THREE.MeshPhongMaterial({color:c,flatShading:true,shininess:8});
+const SKIN=mat(0xF2C9A0),PANTS=mat(0x6F675F),HAT=mat(0xF3B329),EYE=new THREE.MeshBasicMaterial({color:0x3A3633}),HAIR=mat(0x4A3426);
+const gHead=new THREE.SphereGeometry(.2,8,6),gBody=new THREE.CylinderGeometry(.15,.24,.55,7),gArm=new THREE.BoxGeometry(.08,.34,.08).translate(0,-.17,0),gLeg=new THREE.BoxGeometry(.1,.3,.1).translate(0,-.15,0),gBrim=new THREE.CylinderGeometry(.34,.34,.035,10),gCrown=new THREE.CylinderGeometry(.16,.2,.14,8),gEye=new THREE.SphereGeometry(.028,5,4),gSkirt=new THREE.ConeGeometry(.34,.42,8),gHair=new THREE.SphereGeometry(.225,8,6);
+function person(shirt,fem){const p=new THREE.Group();const sh=mat(shirt);
+ const legs=[-1,1].map(sx=>{const l=new THREE.Mesh(gLeg,PANTS);l.position.set(sx*.08,.3,0);p.add(l);return l});
+ const body=new THREE.Mesh(gBody,sh);body.position.y=.57;p.add(body);
+ if(fem){const k=new THREE.Mesh(gSkirt,sh);k.position.y=.42;p.add(k)}
+ const head=new THREE.Mesh(gHead,SKIN);head.position.y=1.03;p.add(head);
+ [-1,1].forEach(sx=>{const e=new THREE.Mesh(gEye,EYE);e.position.set(sx*.07,1.06,.18);p.add(e)});
+ if(fem){const h=new THREE.Mesh(gHair,HAIR);h.position.set(0,1.07,-.05);p.add(h)}else{const b=new THREE.Mesh(gBrim,HAT);b.position.y=1.18;p.add(b);const c=new THREE.Mesh(gCrown,HAT);c.position.y=1.25;p.add(c)}
+ const arms=[-1,1].map(sx=>{const a=new THREE.Mesh(gArm,SKIN);a.position.set(sx*.25,.8,0);p.add(a);return a});
+ p.userData={legs,arms,body};return p}
+function flagTex(){const c=document.createElement('canvas');c.width=512;c.height=320;const g=c.getContext('2d');g.fillStyle='#B31C83';g.fillRect(0,0,512,320);g.fillStyle='#BCCA29';g.fillRect(0,0,512,18);g.fillStyle='#D45824';g.fillRect(0,302,512,18);g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='900 120px sans-serif';g.fillText('IAA',256,105);g.font='900 78px "Noto Sans TC","PingFang TC",sans-serif';g.fillText('會員大會',256,222);return new THREE.CanvasTexture(c)}
+const SC=4.2;
+const staff=person(0xB31C83,false);staff.scale.setScalar(SC);
+const pole=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,2.6,5),mat(0x9C6B45));pole.position.set(.3,1.3,.05);staff.add(pole);
+const banner=new THREE.Mesh(new THREE.PlaneGeometry(1.25,.78),new THREE.MeshBasicMaterial({map:flagTex(),side:THREE.DoubleSide}));banner.position.set(.3+.64,2.2,.05);staff.add(banner);
+staff.userData.arms[1].rotation.x=-2.6;S.add(staff);
+const cols=[0x17285A,0xD45824,0x5F7A30,0xE0907F,0x3C6FB0,0xF3B329],mem=cols.map((c,i)=>{const m=person(c,i%2===1);m.scale.setScalar(SC);m.userData.off=7+Math.floor(i/2)*6.5+(i%2)*1.5;m.userData.lat=(i%2?1:-1)*2.4;m.userData.end=3+i*1.1;m.userData.ph=i*1.3;S.add(m);return m});
+
+/* ---- 起終點標示 ---- */
+function label(txt,sub,color){const c=document.createElement('canvas');c.width=640;c.height=210;const g=c.getContext('2d');g.fillStyle='rgba(255,251,243,.96)';g.strokeStyle=color;g.lineWidth=8;const r=26;g.beginPath();g.roundRect?g.roundRect(6,6,628,198,r):g.rect(6,6,628,198);g.fill();g.stroke();g.fillStyle=color;g.textAlign='center';g.font='800 56px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(txt,320,86);g.fillStyle='#17285A';g.font='600 38px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(sub,320,150);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(44,14.4,1);s.renderOrder=9;return s}
+const startL=label('7 號出口 集合','台中高鐵 1 樓','#B31C83');startL.position.copy(pts[0]).setY(30);S.add(startL);
+const hp=P(HOTEL[0],HOTEL[1]);const hotel=new THREE.Group();const hb=new THREE.Mesh(new THREE.BoxGeometry(34,22,26),mat(0xF4E7D3));hb.position.y=11;hotel.add(hb);const hr=new THREE.Mesh(new THREE.BoxGeometry(36,3,28),mat(0xB31C83));hr.position.y=23.5;hotel.add(hr);hotel.position.copy(hp);S.add(hotel);
+const endL=label('臻愛花園飯店','2F 維多利亞廳','#17285A');endL.position.copy(hp).setY(48);S.add(endL);
+const pin=(p,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.6,20),new THREE.MeshBasicMaterial({color:c}));m.position.copy(p).setY(.9);S.add(m)};pin(pts[0],0xB31C83);pin(pts[pts.length-1],0x17285A);
+
+/* ---- 播放控制 ---- */
+const SPD=14;let speed=1,play=true,Sd=-4,follow=true,done=false;
+const $=id=>document.getElementById(id),ct=$('ct'),cs=$('cs'),pi=$('pi'),di=$('dist');
+function caption(){const r=Sd/L;let t,s;
+ if(Sd<=0){t='在台中高鐵 1 樓 7 號出口集合';s='看到「IAA會員大會」旗幟就是我們，工作人員會帶大家一起走。'}
+ else if(r<.15){t='出發：跟著旗幟走';s='走出高鐵站範圍後沿人行道前進，請跟緊隊伍。'}
+ else if(r<.5){t='行進中';s='沿步道直行，過路口請看號誌、跟著帶隊同仁一起過。'}
+ else if(r<.85){t='已過半程';s='剩下約 '+Math.max(0,Math.round(L-Sd))+' 公尺，注意路口與來車。'}
+ else if(r<1){t='即將抵達';s='前方就是臻愛花園飯店，會場在 2 樓維多利亞廳。'}
+ else{t='抵達臻愛花園飯店';s='2 樓維多利亞廳報到（13:00 起）。'}
+ ct.textContent=t;cs.textContent=s}
+function reset(){Sd=-4;done=false;play=true;$('pl').textContent='⏸'}
+$('pl').onclick=()=>{play=!play;$('pl').textContent=play?'⏸':'▶';if(play&&done)reset()};$('rp').onclick=reset;
+$('sp').onclick=()=>{speed=speed===1?2:speed===2?.5:1;$('sp').textContent=speed+'×'};
+$('cm').onclick=()=>{follow=!follow;$('cm').textContent=follow?'跟隨':'俯瞰';if(!follow){ctl.target.set(pts[Math.floor(pts.length/2)].x,0,pts[Math.floor(pts.length/2)].z);cam.position.set(ctl.target.x+260,380,ctl.target.z+260)}else{const q=at(Math.max(0,Sd));ctl.target.copy(q.p);cam.position.copy(q.p).add(new THREE.Vector3(-30,34,40))}};
+
+function walk(m,t,moving,ph){const u=m.userData,s=moving?Math.sin(t*9+ph):0;u.legs[0].rotation.x=s*.7;u.legs[1].rotation.x=-s*.7;if(m!==staff){u.arms[0].rotation.x=-s*.6;u.arms[1].rotation.x=s*.6}else u.arms[0].rotation.x=-s*.6;u.body.position.y=.57+Math.abs(s)*.03;m.position.y=Math.abs(s)*.14*SC*.4}
+let last=performance.now(),T=0;
+loadTiles().then(()=>{$('load').remove()}).catch(()=>$('load').remove());setTimeout(()=>{const l=$('load');if(l)l.remove()},9000);
+{const q=at(0);ctl.target.copy(q.p);cam.position.copy(q.p).add(new THREE.Vector3(-30,34,40))}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;T+=dt;
+ if(play&&!done){Sd+=SPD*speed*dt;if(Sd>=L+14){Sd=L+14;done=true}}
+ const sp=Math.max(0,Math.min(L,Sd)),q=at(sp);const moving=play&&Sd>0&&Sd<L+10;
+ staff.position.set(q.p.x,staff.position.y,q.p.z);staff.rotation.y=Math.atan2(q.d.x,q.d.z);walk(staff,T,Sd>0&&Sd<L,0);
+ banner.rotation.y=Math.sin(T*3)*.12;
+ mem.forEach(m=>{const u=m.userData;const s=Math.max(0,Math.min(Sd-u.off,L-u.end)),r=at(s);const nx=new THREE.Vector3(r.d.z,0,-r.d.x);m.position.x=r.p.x+nx.x*u.lat*(s<2?1.4:1);m.position.z=r.p.z+nx.z*u.lat*(s<2?1.4:1);m.rotation.y=Math.atan2(r.d.x,r.d.z);walk(m,T,play&&Sd-u.off>0&&s<L-u.end-.2,u.ph)});
+ if(done){staff.userData.arms[0].rotation.x=-2.4+Math.sin(T*6)*.5}
+ pi.style.width=(sp/L*100)+'%';di.textContent=Math.round(sp)+' / '+Math.round(L)+' m';caption();
+ if(follow){const o=ctl.target.clone();ctl.target.lerp(staff.position.clone().setY(4),.12);cam.position.add(ctl.target.clone().sub(o))}
+ ctl.update();R.render(S,cam)}
+requestAnimationFrame(frame);
+</script></body></html>
