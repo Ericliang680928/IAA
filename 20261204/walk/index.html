@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk2-->
+<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk3-->
 <title>2026 IAA 年會・步行引導動畫｜高鐵台中站 → 臻愛花園飯店</title>
 <meta name="description" content="IAA 第四屆第一次會員大會步行引導：跟著「IAA會員大會」旗幟，從台中高鐵 1 樓 7 號出口走到臻愛花園飯店。">
 <style>
@@ -87,8 +87,8 @@ staff.userData.arms[1].rotation.x=-2.6;S.add(staff);
 const cols=[0x17285A,0xD45824,0x5F7A30,0xE0907F,0x3C6FB0,0xF3B329],mem=cols.map((c,i)=>{const m=person(c,i%2===1);m.scale.setScalar(SC);m.userData.off=7+Math.floor(i/2)*6.5+(i%2)*1.5;m.userData.lat=(i%2?1:-1)*2.4;m.userData.end=3+i*1.1;m.userData.ph=i*1.3;S.add(m);return m});
 
 /* ---- 起終點標示 ---- */
-function label(txt,sub,color){const c=document.createElement('canvas');c.width=640;c.height=210;const g=c.getContext('2d');g.fillStyle='rgba(255,251,243,.96)';g.strokeStyle=color;g.lineWidth=8;const r=26;g.beginPath();g.roundRect?g.roundRect(6,6,628,198,r):g.rect(6,6,628,198);g.fill();g.stroke();g.fillStyle=color;g.textAlign='center';g.font='800 56px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(txt,320,86);g.fillStyle='#17285A';g.font='600 38px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(sub,320,150);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(44,14.4,1);s.renderOrder=9;return s}
-const startL=label('7 號出口 集合','台中高鐵 1 樓','#B31C83');startL.position.copy(pts[0]).setY(30);S.add(startL);
+function label(txt,sub,color){const c=document.createElement('canvas');c.width=640;c.height=210;const g=c.getContext('2d');g.fillStyle='rgba(255,251,243,.96)';g.strokeStyle=color;g.lineWidth=8;const r=26;g.beginPath();g.roundRect?g.roundRect(6,6,628,198,r):g.rect(6,6,628,198);g.fill();g.stroke();g.fillStyle=color;g.textAlign='center';g.font='800 56px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(txt,320,86);g.fillStyle='#17285A';g.font='600 38px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(sub,320,150);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(24,7.9,1);s.renderOrder=9;return s}
+const startL=label('7 號出口 集合','台中高鐵 1 樓','#B31C83');startL.position.copy(pts[0]).setY(16);S.add(startL);
 const hp=P(HOTEL[0],HOTEL[1]);const hotel=new THREE.Group();const hb=new THREE.Mesh(new THREE.BoxGeometry(34,22,26),mat(0xF4E7D3));hb.position.y=11;hotel.add(hb);const hr=new THREE.Mesh(new THREE.BoxGeometry(36,3,28),mat(0xB31C83));hr.position.y=23.5;hotel.add(hr);hotel.position.copy(hp);S.add(hotel);
 const endL=label('臻愛花園飯店','2F 維多利亞廳','#17285A');endL.position.copy(hp).setY(48);S.add(endL);
 const pin=(p,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.6,20),new THREE.MeshBasicMaterial({color:c}));m.position.copy(p).setY(.9);S.add(m)};pin(pts[0],0xB31C83);pin(pts[pts.length-1],0x17285A);
