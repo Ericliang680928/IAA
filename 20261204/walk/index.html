@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk3-->
+<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk4-->
 <title>2026 IAA 年會・步行引導動畫｜高鐵台中站 → 臻愛花園飯店</title>
-<meta name="description" content="IAA 第四屆第一次會員大會步行引導：跟著「IAA會員大會」旗幟，從台中高鐵 1 樓 7 號出口走到臻愛花園飯店。">
+<meta name="description" content="IAA 第四屆第一次會員大會步行引導：跟著「IAA會員大會」旗幟，從台中高鐵 2 樓路易莎咖啡集合，走到臻愛花園飯店。">
 <style>
 :root{--mag:#B31C83;--navy:#17285A;--org:#D45824;--lime:#BCCA29;--paper:#FFFBF3;--line:#EFE6D6;--ink:#17285A}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#EAF1F4;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -24,15 +24,15 @@ button.p{background:var(--mag);color:#fff;border-color:var(--mag)}button[aria-pr
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="load">載入地圖與動畫中…</div>
-<div id="top" class="glass"><h1>2026 IAA 年會・步行引導<small>台中高鐵 1 樓 7 號出口 → 臻愛花園飯店（約 800 公尺・步行約 11 分鐘）</small></h1><a href="../">返回年會頁</a></div>
+<div id="top" class="glass"><h1>2026 IAA 年會・步行引導<small>台中高鐵 2 樓路易莎咖啡 → 臻愛花園飯店（約 800 公尺・步行約 12 分鐘）</small></h1><a href="../">返回年會頁</a></div>
 <div id="attr">地圖 © OpenStreetMap contributors</div>
-<div id="cap" class="glass"><b id="ct">在 7 號出口集合</b><span id="cs">跟著「IAA會員大會」旗幟走，不用自己找路。</span></div>
+<div id="cap" class="glass"><b id="ct">在高鐵 2 樓路易莎咖啡集合</b><span id="cs">跟著「IAA會員大會」旗幟走，不用自己找路。</span></div>
 <div id="bar" class="glass"><button id="pl" class="p" aria-label="播放或暫停">⏸</button><button id="rp" aria-label="重播">↺</button><button id="sp" aria-label="速度">1×</button><button id="cm" aria-label="視角">跟隨</button><div id="prog"><i id="pi"></i></div><div id="dist">0 / 798 m</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
-/* 路線：OSM 步行路網估算（routing.openstreetmap.de），7 號出口實際位置以現場為準 */
-const ROUTE=[[120.615743,24.112004],[120.615812,24.112813],[120.615813,24.112828],[120.615744,24.112833],[120.615789,24.113346],[120.615688,24.113353],[120.615698,24.113457],[120.615729,24.11348],[120.615732,24.113547],[120.615717,24.113575],[120.615731,24.113705],[120.615738,24.113729],[120.615756,24.11375],[120.615749,24.113791],[120.615737,24.113805],[120.615723,24.113819],[120.615715,24.113836],[120.615726,24.113842],[120.615733,24.113889],[120.615744,24.113997],[120.615753,24.114082],[120.615741,24.114085],[120.615731,24.114091],[120.615726,24.114099],[120.615724,24.114108],[120.615771,24.114633],[120.615774,24.114667],[120.615896,24.116011],[120.615905,24.116042],[120.615927,24.116066],[120.615904,24.116087],[120.615911,24.11615],[120.615918,24.116244],[120.615924,24.116312],[120.615768,24.116324],[120.615716,24.116331],[120.615629,24.116369],[120.6156,24.116387],[120.614767,24.116898],[120.614736,24.116917],[120.614446,24.117095],[120.614438,24.117104],[120.614433,24.117115],[120.614435,24.117127],[120.61444,24.117137],[120.614891,24.117818],[120.61503,24.118019]];
+/* 路線：OSM 步行路網估算（routing.openstreetmap.de），起點為 Google 地圖上的台中高鐵站路易莎咖啡位置；站內下樓動線以現場為準 */
+const ROUTE=[[120.6156889,24.1118968],[120.615743,24.112004],[120.615812,24.112813],[120.615813,24.112828],[120.615744,24.112833],[120.615789,24.113346],[120.615688,24.113353],[120.615698,24.113457],[120.615729,24.11348],[120.615732,24.113547],[120.615717,24.113575],[120.615731,24.113705],[120.615738,24.113729],[120.615756,24.11375],[120.615749,24.113791],[120.615737,24.113805],[120.615723,24.113819],[120.615715,24.113836],[120.615726,24.113842],[120.615733,24.113889],[120.615744,24.113997],[120.615753,24.114082],[120.615741,24.114085],[120.615731,24.114091],[120.615726,24.114099],[120.615724,24.114108],[120.615771,24.114633],[120.615774,24.114667],[120.615896,24.116011],[120.615905,24.116042],[120.615927,24.116066],[120.615904,24.116087],[120.615911,24.11615],[120.615918,24.116244],[120.615924,24.116312],[120.615768,24.116324],[120.615716,24.116331],[120.615629,24.116369],[120.6156,24.116387],[120.614767,24.116898],[120.614736,24.116917],[120.614446,24.117095],[120.614438,24.117104],[120.614433,24.117115],[120.614435,24.117127],[120.61444,24.117137],[120.614891,24.117818],[120.61503,24.118019]];
 const HOTEL=[120.6154277,24.1177889];
 const LON0=120.6158,LAT0=24.1120,KX=111320*Math.cos(LAT0*Math.PI/180),KZ=110574;
 const P=(lon,lat)=>new THREE.Vector3((lon-LON0)*KX,0,-(lat-LAT0)*KZ);
@@ -88,7 +88,7 @@ const cols=[0x17285A,0xD45824,0x5F7A30,0xE0907F,0x3C6FB0,0xF3B329],mem=cols.map(
 
 /* ---- 起終點標示 ---- */
 function label(txt,sub,color){const c=document.createElement('canvas');c.width=640;c.height=210;const g=c.getContext('2d');g.fillStyle='rgba(255,251,243,.96)';g.strokeStyle=color;g.lineWidth=8;const r=26;g.beginPath();g.roundRect?g.roundRect(6,6,628,198,r):g.rect(6,6,628,198);g.fill();g.stroke();g.fillStyle=color;g.textAlign='center';g.font='800 56px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(txt,320,86);g.fillStyle='#17285A';g.font='600 38px "Noto Sans TC","PingFang TC",sans-serif';g.fillText(sub,320,150);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(24,7.9,1);s.renderOrder=9;return s}
-const startL=label('7 號出口 集合','台中高鐵 1 樓','#B31C83');startL.position.copy(pts[0]).setY(16);S.add(startL);
+const startL=label('路易莎咖啡 集合','台中高鐵 2 樓','#B31C83');startL.position.copy(pts[0]).setY(16);S.add(startL);
 const hp=P(HOTEL[0],HOTEL[1]);const hotel=new THREE.Group();const hb=new THREE.Mesh(new THREE.BoxGeometry(34,22,26),mat(0xF4E7D3));hb.position.y=11;hotel.add(hb);const hr=new THREE.Mesh(new THREE.BoxGeometry(36,3,28),mat(0xB31C83));hr.position.y=23.5;hotel.add(hr);hotel.position.copy(hp);S.add(hotel);
 const endL=label('臻愛花園飯店','2F 維多利亞廳','#17285A');endL.position.copy(hp).setY(48);S.add(endL);
 const pin=(p,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.6,20),new THREE.MeshBasicMaterial({color:c}));m.position.copy(p).setY(.9);S.add(m)};pin(pts[0],0xB31C83);pin(pts[pts.length-1],0x17285A);
@@ -97,8 +97,8 @@ const pin=(p,c)=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(2.6,2.6,.6,2
 const SPD=14;let speed=1,play=true,Sd=-4,follow=true,done=false;
 const $=id=>document.getElementById(id),ct=$('ct'),cs=$('cs'),pi=$('pi'),di=$('dist');
 function caption(){const r=Sd/L;let t,s;
- if(Sd<=0){t='在台中高鐵 1 樓 7 號出口集合';s='看到「IAA會員大會」旗幟就是我們，工作人員會帶大家一起走。'}
- else if(r<.15){t='出發：跟著旗幟走';s='走出高鐵站範圍後沿人行道前進，請跟緊隊伍。'}
+ if(Sd<=0){t='在台中高鐵 2 樓路易莎咖啡集合';s='看到「IAA會員大會」旗幟就是我們，工作人員會帶大家一起走。'}
+ else if(r<.15){t='出發：跟著旗幟走';s='下樓走出高鐵站後沿人行道前進，請跟緊隊伍。'}
  else if(r<.5){t='行進中';s='沿步道直行，過路口請看號誌、跟著帶隊同仁一起過。'}
  else if(r<.85){t='已過半程';s='剩下約 '+Math.max(0,Math.round(L-Sd))+' 公尺，注意路口與來車。'}
  else if(r<1){t='即將抵達';s='前方就是臻愛花園飯店，會場在 2 樓維多利亞廳。'}
