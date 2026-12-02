@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IAA 第三屆第三次例會 · 當日活動資訊</title>
+<title>IAA 第四屆第一次會員大會 · 當日活動資訊</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
@@ -32,7 +32,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(18,38,71,.97);backdrop-fil
 nav a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.95rem;font-weight:500;letter-spacing:.05em;
  padding:7px 11px;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
 nav a:hover,nav a.on{color:#fff;border-bottom-color:var(--teal)}
-#me,#timeline,#preview{scroll-margin-top:56px}
+#me,#timeline,#links,#preview{scroll-margin-top:56px}
 .live{background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;border-radius:14px;
  padding:18px 20px;margin-top:16px;box-shadow:0 6px 24px rgba(18,38,71,.25);border-left:6px solid var(--teal)}
 .live .tag{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;
@@ -123,6 +123,18 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
  padding:5px 13px;border-radius:20px;letter-spacing:.02em}
 .foot{text-align:center;font-size:.85rem;color:var(--gray);margin-top:34px;line-height:1.8}
 @media(max-width:420px){.pgrid{grid-template-columns:1fr}.hero h1{font-size:1.35rem}}
+
+.seatrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.seatbox{border-radius:12px;padding:14px 10px;text-align:center;background:#f0fbfa;border:2px solid var(--teal)}
+.seatbox.n{background:#fdf0f8;border-color:var(--magenta)}
+.seatbox .k{font-size:.9rem;color:var(--gray);font-weight:700}
+.seatbox .big{font-family:'Noto Serif TC',serif;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.25;margin-top:2px}
+.seatbox .sm{font-size:.85rem;color:var(--gray)}
+.lk{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 16px;margin-bottom:10px;text-decoration:none;color:var(--navy);box-shadow:0 1px 10px rgba(18,38,71,.06);border-left:4px solid var(--teal);font-weight:700;font-size:1.08rem}
+.lk .ic{font-size:1.5rem;flex-shrink:0}.lk .d{display:block;font-size:.88rem;font-weight:400;color:var(--gray)}
+.lk .go{margin-left:auto;color:var(--teal);font-size:1.2rem}
+.nav-inner{overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
+@media(max-width:420px){nav a{padding:7px 8px;font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -149,8 +161,8 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
 
 <div class="hero">
   <div class="logo" role="img" aria-label="IAA 創新加速聯盟會"></div>
-  <h1 class="serif">第三屆第三次例會<br><span class="accent">南 科 創 新 參 訪</span></h1>
-  <div class="sub">115 年 9 月 4 日（星期五）</div>
+  <h1 class="serif">第四屆第一次會員大會<br><span class="accent">暨 會 長 交 接 典 禮</span></h1>
+  <div class="sub">115 年 12 月 4 日（星期五）13:00 報到<br>臻愛花園飯店 2 樓維多利亞廳</div>
   <div class="clock" id="clock">—</div>
 </div>
 
@@ -159,8 +171,9 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
     <div class="nav-logo" role="img" aria-label="IAA"></div>
     <span style="flex:1"></span>
     <a href="#me">我的資訊</a>
-    <a href="#timeline">完整行程</a>
-    <a href="#preview">活動預告</a>
+    <a href="#timeline">行程</a>
+    <a href="#links">連結</a>
+    <a href="#preview">預告</a>
   </div>
 </nav>
 
@@ -168,12 +181,12 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
   <div id="liveBox"></div>
 
   <div class="picker" id="me">
-    <div class="eyebrow"><span class="ebar"></span><span class="etext">第一步 · 選擇身份</span></div>
-    <label>我的身份</label>
-    <select id="idSel"><option value="">— 請選擇身份 —</option></select>
+    <div class="eyebrow"><span class="ebar"></span><span class="etext">第一步 · 選擇社別</span></div>
+    <label>我的社別／身份</label>
+    <select id="idSel"><option value="">— 請選擇社別 —</option></select>
     <label style="margin-top:14px">我的姓名</label>
-    <select id="nameSel" disabled><option value="">請先選擇身份</option></select>
-    <div class="hint">選擇後即顯示您的集合時間、地點、交通與用餐資訊。<br>本頁資料僅供本次活動使用，請勿轉發。</div>
+    <select id="nameSel" disabled><option value="">請先選擇社別</option></select>
+    <div class="hint">選擇後即顯示您的報到時間、座位、桌次、交通與用餐資訊。來賓請選「來賓」。<br>本頁資料僅供本次活動使用，請勿轉發。</div>
   </div>
 
   <div id="personal"></div>
@@ -182,217 +195,199 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
     <div class="eyebrow"><span class="ebar" style="background:var(--magenta)"></span><span class="etext" style="color:var(--magenta)">當日行程</span></div>
     <div class="sect-title serif">完整行程</div>
     <div class="dayhd">
-      <span class="day-pill">DAY 1</span>
-      <span class="day-title">9 月 4 日（星期五）</span>
+      <span class="day-pill">12 / 4</span>
+      <span class="day-title">12 月 4 日（星期五）</span>
     </div>
     <div class="tl" id="tlBox"></div>
+  </div>
+
+  <div class="sect" id="links">
+    <div class="eyebrow"><span class="ebar"></span><span class="etext">現場好用</span></div>
+    <div class="sect-title serif">實用連結</div>
+    <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/seat/" target="_blank" rel="noopener"><span class="ic">💺</span><span>座位查詢<span class="d">看座位圖，午場座位與晚宴桌次</span></span><span class="go">›</span></a>
+    <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/walk/" target="_blank" rel="noopener"><span class="ic">🚶</span><span>高鐵步行引導<span class="d">高鐵台中站 → 臻愛花園飯店，步行約 5–10 分鐘</span></span><span class="go">›</span></a>
+    <a class="lk" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BB%E6%84%9B%E8%8A%B1%E5%9C%92%E9%A3%AF%E5%BA%97%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E7%83%8F%E6%97%A5%E5%8D%80%E9%AB%98%E9%90%B5%E8%B7%AF%E4%B8%89%E6%AE%B5168%E8%99%9F" target="_blank" rel="noopener"><span class="ic">📍</span><span>Google 地圖導航<span class="d">台中市烏日區高鐵路三段 168 號</span></span><span class="go">›</span></a>
+    <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/handbook/IAA%E7%AC%AC%E5%9B%9B%E5%B1%86%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%9C%83%E5%93%A1%E5%A4%A7%E6%9C%83%E6%89%8B%E5%86%8A_%E5%85%AC%E9%96%8B%E7%89%88.pdf" target="_blank" rel="noopener"><span class="ic">📖</span><span>會員大會手冊<span class="d">議程、提案、名錄（公開版 PDF）</span></span><span class="go">›</span></a>
+    <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/#biz" target="_blank" rel="noopener"><span class="ic">🤝</span><span>商務交流推薦<span class="d">查現場可以優先交流的會友</span></span><span class="go">›</span></a>
+    <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/status/" target="_blank" rel="noopener"><span class="ic">🔍</span><span>報名查詢<span class="d">確認報名與用餐登記</span></span><span class="go">›</span></a>
   </div>
 
   <div class="sect" id="preview">
     <div class="eyebrow"><span class="ebar" style="background:var(--orange)"></span><span class="etext" style="color:var(--orange)">近期活動</span></div>
     <div class="sect-title serif">活動預告</div>
     <div class="card" style="border-top-color:var(--orange)">
-      <span class="predate">2026 / 12 / 4（星期五）</span>
-      <h3 class="serif" style="margin-top:6px">🎊 IAA 會員大會</h3>
-      <div class="who">暨 第四屆會長交接典禮</div>
+      <span class="predate">2027 / 3 / 5（星期五）</span>
+      <h3 class="serif" style="margin-top:6px">📅 第四屆第一次例會</h3>
       <div class="pgrid" style="margin-top:12px">
-        <div class="pcell full"><div class="k">地　點</div>
-          <div class="v"><a class="mapbtn" href="https://www.google.com/maps/search/?api=1&query=%E8%87%BB%E6%84%9B%E8%8A%B1%E5%9C%92%E9%A3%AF%E5%BA%97%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E7%83%8F%E6%97%A5%E5%8D%80%E9%AB%98%E9%90%B5%E8%B7%AF%E4%B8%89%E6%AE%B5168%E8%99%9F" target="_blank" rel="noopener">📍 臻愛花園飯店<span class="go">導航 ›</span></a></div>
-          <div class="sm">台中市烏日區高鐵路三段 168 號（台中高鐵站旁）</div></div>
-        <div class="pcell full"><div class="k">時間與議程</div>
+        <div class="pcell full"><div class="k">地點與議程</div>
           <div class="v" style="font-size:1rem">另行通知</div>
-          <div class="sm">依歷屆慣例為下午時段，會後餐敘聯誼。</div></div>
+          <div class="sm">最終以正式公告為準。</div></div>
       </div>
     </div>
   </div>
 
   <div class="foot">
-    承辦：IAA 南區承辦團隊　郭文俊 總召<br>
-    協辦：IMC 台南市社、南瀛社<br>
-    <span style="font-size:.8rem;color:#9aa2b1">資料基準 115/09/02</span>
+    承辦：IAA 中區承辦團隊<br>
+    <span style="font-size:.8rem;color:#9aa2b1">座位資料基準 2026/12/2　·　交通與用餐即時讀取報名表</span>
   </div>
 </div>
-
 <script>
-const P = [{"name": "吳俊傑", "club": "台北社", "identity": "北區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "黃金龍", "club": "台北社", "identity": "北區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳嘉鴻", "club": "桃園社", "identity": "北區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "黃唯洲", "club": "新竹社", "identity": "北區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "江淑萍", "club": "苗栗社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "江德利", "club": "苗栗社", "identity": "中區會友", "role": "第三屆會長", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "林浿安", "club": "苗栗社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "林鎂雲", "club": "苗栗社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "梁群儒", "club": "苗栗社", "identity": "中區會友", "role": "秘書長", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "翟清楠", "club": "苗栗社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "呂金豐", "club": "台中社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳人豪", "club": "台中社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "葉子儀", "club": "台中社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "廖月照", "club": "台中社", "identity": "中區會友", "role": "中區總召", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "周淑秋", "club": "彰化社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "周鴻仁", "club": "彰化社", "identity": "中區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "朱碧霞", "club": "苗栗社", "identity": "中區會友", "role": "執行長", "transport": "自駕", "plate": "BCB-8393", "riders": [], "lunch": "不用餐", "dinner": "不用餐", "late": "", "lateplace": "", "latenote": ""}, {"name": "王明宇", "club": "台中社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "AAB-6713", "riders": [], "lunch": "不用餐", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "王信焜", "club": "台中社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "BVD-1200", "riders": ["王瑞良", "唐明良", "孫連忠"], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "王瑞良", "club": "台中社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "BVD-1200", "riders": ["王信焜", "唐明良", "孫連忠"], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "唐明良", "club": "台中社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "BVD-1200", "riders": ["王信焜", "王瑞良", "孫連忠"], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "孫連忠", "club": "台中社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "BVD-1200", "riders": ["王信焜", "王瑞良", "唐明良"], "lunch": "素食", "dinner": "素食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳科仰", "club": "台中社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "CBV-3069", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳祥彬", "club": "台中社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "REB-3875", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "張金泉", "club": "南投社", "identity": "中區會友", "role": "副會長", "transport": "自駕", "plate": "AYP-0679", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "曾煌棊", "club": "南投社", "identity": "中區會友", "role": "", "transport": "自駕", "plate": "EAK-9702", "riders": [], "lunch": "葷食", "dinner": "不用餐", "late": "", "lateplace": "", "latenote": ""}, {"name": "紀書菱", "club": "雲林社", "identity": "南區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "高麗琴", "club": "嘉義社", "identity": "南區會友", "role": "第二屆會長", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "郭奕谷", "club": "嘉義社", "identity": "南區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳琬媖", "club": "嘉義社", "identity": "南區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "王竣立", "club": "高雄社", "identity": "南區會友", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳盈豪", "club": "雲林社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "CEN-3159", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "何勇魏", "club": "嘉義社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "AVK9507", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "李敏妃", "club": "南瀛社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "1230-NR（陳信宏車）", "riders": ["陳信宏"], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "翁志宜", "club": "南瀛社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "RFW-3895", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳志銘", "club": "南瀛社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "6668-TL", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳信宏", "club": "南瀛社", "identity": "南區會友", "role": "副執行長", "transport": "自駕", "plate": "1230-NR", "riders": ["李敏妃"], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳慧龍", "club": "南瀛社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "★未定", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "張翔渝", "club": "南瀛社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "CEA5207", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "郭文俊", "club": "南瀛社", "identity": "南區會友", "role": "南區總召", "transport": "自駕", "plate": "9069-R5", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "李國陽", "club": "高雄社", "identity": "南區會友", "role": "", "transport": "自駕", "plate": "BVS-9167", "riders": [], "lunch": "素食", "dinner": "素食", "late": "", "lateplace": "", "latenote": ""}, {"name": "陳世雷", "club": "高雄社", "identity": "南區會友", "role": "2026 聯合會理事長", "transport": "自駕", "plate": "AWC-8610", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "李孝賢", "club": "台中社 前社長", "identity": "與會來賓", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "杜建國", "club": "蔡慧貞講師 助理", "identity": "與會來賓", "role": "", "transport": "自駕", "plate": "計程車", "riders": ["蔡慧貞"], "lunch": "不用餐", "dinner": "葷食", "late": "14:00", "lateplace": "南科贊美酒店", "latenote": "隨蔡總經理下午 14:00 直接抵達會場。"}, {"name": "林妤芮", "club": "陳人豪眷屬", "identity": "與會來賓", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "潘姿秀", "club": "江記永安囍餅", "identity": "與會來賓", "role": "", "transport": "高鐵", "plate": "", "riders": [], "lunch": "葷食", "dinner": "葷食", "late": "", "lateplace": "", "latenote": ""}, {"name": "蔡慧貞", "club": "知本設計 總經理", "identity": "與會來賓", "role": "", "transport": "自駕", "plate": "計程車", "riders": ["杜建國"], "lunch": "不用餐", "dinner": "葷食", "late": "14:00", "lateplace": "南科贊美酒店", "latenote": "講師下午 14:00 直接抵達會場，15:30 專題演講。"}];
-const SCHEDULE = [["10:00", "10:50", "集合報到 · 車程移動", "嘉義高鐵站 → 南部科學園區", "bus"], ["10:50", "11:55", "南科管理局　園區簡報", "南部科學園區管理局", "talk"], ["11:55", "12:00", "移動", "前往南科公會", "bus"], ["12:00", "12:50", "午餐", "南科公會自助餐", "meal"], ["12:50", "13:00", "移動", "前往棕茂應材", "bus"], ["13:00", "14:00", "企業參訪　棕茂應材", "棕茂應用材料有限公司 · 精密陶瓷 × 生醫陶瓷材料<br>台南市善化區南關里環東路二段 29 號", "visit"], ["14:00", "14:20", "移動", "前往南科贊美酒店（經台積電、台達電）", "bus"], ["14:20", "15:20", "創新加速產業分享", "曾煌棊 · 廖月照 · 梁群儒（各 20 分鐘）", "talk"], ["15:20", "15:30", "午茶交流", "南科贊美酒店", "meal"], ["15:30", "16:30", "專題演講①　品牌形象力幫你創造銷售率！", "知本設計　蔡慧貞 總經理", "talk"], ["16:30", "16:40", "Q & A", "", "talk"], ["16:40", "17:20", "專題演講②　糞菌也有外泌體！", "澄交生技　陳志銘 博士", "talk"], ["17:20", "17:30", "Q & A", "", "talk"], ["17:30", "17:40", "會議交流 · 大合照", "南科贊美酒店", "photo"], ["17:40", "19:00", "晚宴餐敘", "南科贊美酒店", "meal"], ["19:00", "19:30", "發車 · 送回嘉義高鐵站", "回程 南下 0849（19:55）／北上 0854（20:00）", "bus"]];
-const IDS = ["北區會友","中區會友","南區會友","與會來賓","工作人員"];
-const MAPS = {
-  "嘉義高鐵站":"台灣高鐵嘉義站",
-  "南部科學園區管理局":"南部科學園區管理局 台南市新市區南科三路22號",
-  "南科公會":"https://maps.app.goo.gl/VDS1zqJEFCRfjhBY8",
-  "棕茂應材":"https://maps.app.goo.gl/tC2n1DfqaT5vgVy16",
-  "棕茂應用材料有限公司":"https://maps.app.goo.gl/tC2n1DfqaT5vgVy16",
-  "南科贊美酒店":"贊美酒店 南科",
-  "臻愛花園飯店":"臻愛花園飯店 台中市烏日區高鐵路三段168號"
-};
-function mapUrl(q){ return /^https?:\/\//.test(q) ? q : "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q); }
-function mapBtn(name){
-  const q=MAPS[name]; if(!q) return name;
-  return `<a class="mapbtn" href="${mapUrl(q)}" target="_blank" rel="noopener">📍 ${name}<span class="go">導航 ›</span></a>`;
-}
-function mapInline(text){
-  let out=text;
-  Object.keys(MAPS).forEach(k=>{
-    if(out.includes(k)) out=out.split(k).join(`<a class="maplink" href="${mapUrl(MAPS[k])}" target="_blank" rel="noopener">${k} 📍</a>`);
-  });
-  return out;
-}
-const DAY = "2026-09-04";
-
-function dt(hm){ return new Date(DAY+"T"+hm+":00+08:00"); }
-function now(){ return new Date(); }
+const P = [{"n":"張金泉","u":"南投社","o":"第4屆會長","t":"總經理","seat":"1-7","vip":"A5","tb":1,"ns":1},{"n":"江德利","u":"苗栗社","o":"第3屆會長","t":"董事長","seat":"1-6","vip":"A4","tb":1,"ns":1},{"n":"張光瑤","u":"台中社","o":"創會長","t":"創辦人","seat":"1-5","vip":"A3","tb":1,"ns":1},{"n":"王雪香","u":"台北社","o":"","t":"董事長","seat":"4-4","vip":"","tb":6,"ns":1},{"n":"張森烈","u":"台北社","o":"","t":"執行委員","seat":"1-2","vip":"","tb":1,"ns":1},{"n":"高麗琴","u":"嘉義社","o":"輔導會長","t":"董事長","seat":"1-8","vip":"A6","tb":1,"ns":1},{"n":"宋貴修","u":"桃園社","o":"","t":"董事長","seat":"3-8","vip":"","tb":5,"ns":1},{"n":"陳嘉鴻","u":"桃園社","o":"","t":"董事長/執行長","seat":"5-5","vip":"","tb":6,"ns":1},{"n":"黃教誠","u":"苗栗社","o":"副會長","t":"主持建築師","seat":"1-9","vip":"","tb":2,"ns":1},{"n":"周鴻仁","u":"彰化社","o":"會務顧問","t":"執行長","seat":"3-12","vip":"","tb":2,"ns":1},{"n":"陳信宏","u":"南瀛社","o":"第4屆執行長","t":"前社長","seat":"2-12","vip":"","tb":2,"ns":1},{"n":"朱碧霞","u":"苗栗社","o":"第3屆執行長","t":"獨任仲裁人 獨任調解人","seat":"2-7","vip":"A1","tb":3,"ns":1},{"n":"梁群儒","u":"苗栗社","o":"秘書長","t":"總經理","seat":"4-12","vip":"A8","tb":2,"ns":1},{"n":"沈香君","u":"苗栗社","o":"第4屆財務長","t":"營業副總","seat":"6-12","vip":"","tb":5,"ns":1},{"n":"林珮君","u":"台中社","o":"第3屆財務長","t":"董事長","seat":"2-10","vip":"A7","tb":2,"ns":1},{"n":"林振鋒","u":"苗栗社","o":"","t":"總經理","seat":"6-6","vip":"","tb":4,"ns":1},{"n":"翟清楠","u":"苗栗社","o":"","t":"副總經理","seat":"5-4","vip":"","tb":3,"ns":1},{"n":"李敏妃","u":"南瀛社","o":"人資長","t":"總經理","seat":"2-11","vip":"","tb":4,"ns":1},{"n":"林浿安","u":"苗栗社","o":"","t":"行政總監","seat":"5-6","vip":"","tb":0,"ns":2},{"n":"魏宏汶","u":"苗栗社","o":"","t":"董事長","seat":"6-11","vip":"","tb":5,"ns":1},{"n":"林鎂雲","u":"苗栗社","o":"副人資長","t":"總經理","seat":"3-11","vip":"","tb":4,"ns":1},{"n":"劉筱文","u":"苗栗社","o":"","t":"經理","seat":"5-3","vip":"","tb":7,"ns":1},{"n":"林子騰","u":"雲林社","o":"副人資長","t":"負責人","seat":"8-12","vip":"","tb":4,"ns":1},{"n":"唐明良","u":"台中社","o":"","t":"合夥會計師","seat":"3-9","vip":"","tb":5,"ns":1},{"n":"廖月照","u":"台中社","o":"知識長","t":"董事長","seat":"1-10","vip":"","tb":2,"ns":1},{"n":"陳奕錩","u":"台中社","o":"副知識長","t":"協理","seat":"5-12","vip":"","tb":2,"ns":1},{"n":"陳科仰","u":"台中社","o":"","t":"總經理","seat":"4-2","vip":"","tb":0,"ns":2},{"n":"林祺豪","u":"台中社","o":"","t":"協理","seat":"4-1","vip":"","tb":6,"ns":1},{"n":"王明宇","u":"台中社","o":"","t":"執行副總經理","seat":"5-2","vip":"","tb":6,"ns":1},{"n":"孫連忠","u":"台中社","o":"","t":"副董事長","seat":"5-1","vip":"","tb":9,"ns":1},{"n":"陳世雷","u":"高雄社","o":"2026理事長","t":"2026聯合會理事長","seat":"1-4","vip":"A2","tb":1,"ns":1},{"n":"張永賢","u":"台北社","o":"2027理事長","t":"2027聯合會理事長(IMC)","seat":"1-3","vip":"","tb":1,"ns":1},{"n":"陳祥彬","u":"台中社","o":"","t":"協理","seat":"6-5","vip":"","tb":5,"ns":1},{"n":"王瑞良","u":"台中社","o":"","t":"總經理","seat":"6-4","vip":"","tb":3,"ns":1},{"n":"葉子儀","u":"台中社","o":"","t":"執行長","seat":"6-3","vip":"","tb":7,"ns":1},{"n":"陳人豪","u":"台中社","o":"","t":"協理 品牌總監","seat":"7-11","vip":"","tb":7,"ns":1},{"n":"陳崇誠","u":"高雄社","o":"","t":"2027創新主委","seat":"1-1","vip":"","tb":5,"ns":1},{"n":"周淑秋","u":"彰化社","o":"","t":"董事長","seat":"6-2","vip":"","tb":8,"ns":1},{"n":"陳武郎","u":"彰化社","o":"","t":"合約顧問","seat":"6-10","vip":"","tb":7,"ns":1},{"n":"楊國珍","u":"南投社","o":"","t":"董事長","seat":"6-9","vip":"","tb":2,"ns":1},{"n":"賴約凱","u":"宜蘭社","o":"北區總召","t":"店長","seat":"2-6","vip":"","tb":6,"ns":1},{"n":"張金來","u":"南投社","o":"","t":"副總經理","seat":"6-7","vip":"","tb":2,"ns":1},{"n":"李國陽","u":"高雄社","o":"南區總召","t":"副總經理","seat":"2-5","vip":"","tb":4,"ns":1},{"n":"黃雅堂","u":"宜蘭社","o":"宜蘭社召集人","t":"執行董事","seat":"2-4","vip":"","tb":6,"ns":1},{"n":"郭建位","u":"雲林社","o":"","t":"總幹事","seat":"6-8","vip":"","tb":3,"ns":1},{"n":"黃金龍","u":"台北社","o":"台北社召集人","t":"董事","seat":"2-3","vip":"","tb":5,"ns":1},{"n":"何勇魏","u":"嘉義社","o":"","t":"董事長","seat":"2-8","vip":"","tb":1,"ns":1},{"n":"黃唯洲","u":"新竹社","o":"新竹社召集人","t":"經理","seat":"4-3","vip":"","tb":8,"ns":1},{"n":"江淑萍","u":"苗栗社","o":"苗栗社召集人","t":"總經理","seat":"7-12","vip":"","tb":8,"ns":1},{"n":"呂金豐","u":"台中社","o":"台中社召集人","t":"設計總監","seat":"3-6","vip":"","tb":8,"ns":1},{"n":"郭文勝","u":"南瀛社","o":"","t":"總經理","seat":"7-6","vip":"","tb":6,"ns":1},{"n":"陳慧龍","u":"南瀛社","o":"","t":"董事長","seat":"2-9","vip":"","tb":1,"ns":1},{"n":"林金順","u":"彰化社","o":"彰化社召集人","t":"創辦人","seat":"3-5","vip":"","tb":8,"ns":1},{"n":"張翔渝","u":"南瀛社","o":"","t":"負責人","seat":"6-1","vip":"","tb":9,"ns":1},{"n":"曾煌棊","u":"南投社","o":"南投社召集人","t":"副總經理","seat":"3-4","vip":"","tb":8,"ns":1},{"n":"鄭文太","u":"雲林社","o":"雲林社召集人","t":"總經理","seat":"3-3","vip":"","tb":8,"ns":1},{"n":"郭奕谷","u":"嘉義社","o":"嘉義社召集人","t":"總經理 總經理","seat":"3-2","vip":"","tb":5,"ns":1},{"n":"李勳婷","u":"來賓","o":"台南社召集人","t":"創辦人/執行長","seat":"3-1","vip":"","tb":4,"ns":1},{"n":"張清泉","u":"高雄社","o":"","t":"總經理","seat":"7-3","vip":"","tb":5,"ns":1},{"n":"陳志銘","u":"南瀛社","o":"南瀛社召集人","t":"執行長","seat":"4-6","vip":"","tb":9,"ns":1},{"n":"麥芯瑜","u":"高雄社","o":"高雄社召集人","t":"總經理","seat":"4-5","vip":"","tb":4,"ns":1},{"n":"邱重威","u":"來賓","o":"專題講師","t":"營運長(專題講師)","seat":"A9","vip":"A9","tb":1,"ns":1},{"n":"張宏銘","u":"台中社","o":"","t":"","seat":"7-10","vip":"","tb":3,"ns":1},{"n":"林春福","u":"台中社","o":"","t":"","seat":"7-9","vip":"","tb":0,"ns":2},{"n":"盧慧卿","u":"台中社","o":"","t":"","seat":"7-8","vip":"","tb":0,"ns":2},{"n":"蔡晨希","u":"台中社","o":"","t":"","seat":"8-11","vip":"","tb":9,"ns":1},{"n":"賴賀結","u":"台中社","o":"","t":"","seat":"2-2","vip":"","tb":2,"ns":1},{"n":"陳朝榮","u":"台中社","o":"","t":"","seat":"8-9","vip":"","tb":9,"ns":1},{"n":"張貴珍","u":"苗栗社","o":"江德利夫人","t":"","seat":"3-10","vip":"","tb":4,"ns":1},{"n":"陳定閒","u":"桃園社","o":"","t":"新會友","seat":"4-10","vip":"","tb":3,"ns":1},{"n":"方榮傑","u":"台中社","o":"","t":"新會友","seat":"4-11","vip":"","tb":6,"ns":1},{"n":"吳崇愷","u":"雲林社","o":"","t":"新會友","seat":"4-9","vip":"","tb":6,"ns":1},{"n":"吳連杰","u":"南瀛社","o":"","t":"新會友","seat":"4-8","vip":"","tb":5,"ns":1},{"n":"林睦峰","u":"高雄社","o":"","t":"新會友","seat":"4-7","vip":"","tb":4,"ns":1},{"n":"陳永瀚","u":"雲林社","o":"回歸","t":"","seat":"7-4","vip":"","tb":8,"ns":1},{"n":"連繡華","u":"南投社","o":"","t":"","seat":"7-1","vip":"","tb":9,"ns":1},{"n":"劉瑀緹","u":"南投社","o":"","t":"","seat":"8-6","vip":"","tb":9,"ns":1},{"n":"彭婕汝","u":"南投社","o":"","t":"","seat":"8-5","vip":"","tb":7,"ns":1},{"n":"李倫德","u":"南投社","o":"","t":"","seat":"8-4","vip":"","tb":7,"ns":1},{"n":"張哲源","u":"南投社","o":"","t":"","seat":"8-3","vip":"","tb":9,"ns":1},{"n":"沈品樺","u":"南投社","o":"","t":"","seat":"7-2","vip":"","tb":7,"ns":1},{"n":"張麗蓉","u":"南投社","o":"","t":"","seat":"8-2","vip":"","tb":7,"ns":1},{"n":"劉鴻祺","u":"南投社","o":"","t":"","seat":"8-1","vip":"","tb":7,"ns":1},{"n":"陳瑞香","u":"南投社","o":"","t":"","seat":"8-8","vip":"","tb":3,"ns":1},{"n":"賴耀嘉","u":"台中社","o":"","t":"","seat":"7-7","vip":"","tb":9,"ns":1},{"n":"潘姿秀","u":"苗栗社","o":"","t":"來賓","seat":"5-11","vip":"","tb":8,"ns":1},{"n":"李孝賢","u":"台中社","o":"","t":"來賓","seat":"5-9","vip":"","tb":8,"ns":1},{"n":"林妤芮","u":"台中社","o":"","t":"陳人豪眷屬","seat":"5-8","vip":"","tb":7,"ns":1},{"n":"周盈君","u":"高雄社","o":"","t":"來賓","seat":"5-7","vip":"","tb":4,"ns":1},{"n":"陳薇","u":"桃園社","o":"","t":"陳定閒眷屬","seat":"5-10","vip":"","tb":3,"ns":1},{"n":"蔡玉敏","u":"南瀛社","o":"","t":"郭文勝配偶","seat":"7-5","vip":"","tb":6,"ns":1},{"n":"江文傑","u":"宜蘭社","o":"","t":"來賓","seat":"3-7","vip":"","tb":0,"ns":2},{"n":"劉長順","u":"台北社","o":"","t":"2027聯合會秘書長","seat":"2-1","vip":"","tb":3,"ns":1},{"n":"陳少方","u":"來賓","o":"","t":"來賓","seat":"1-11","vip":"","tb":3,"ns":1},{"n":"曹柏煒","u":"南投社","o":"","t":"","seat":"8-7","vip":"","tb":9,"ns":1},{"n":"許敦泰","u":"台中社","o":"","t":"","seat":"8-10","vip":"","tb":0,"ns":2}];
+const UNITS = ["台北社", "桃園社", "新竹社", "苗栗社", "台中社", "彰化社", "南投社", "雲林社", "嘉義社", "南瀛社", "高雄社", "宜蘭社", "來賓"];
+const SCHEDULE = [["13:00", "13:30", "報到與預告", "2 樓維多利亞廳　報到、繳費、迎賓、照相、聯誼", "reg"], ["13:30", "13:45", "年會開幕式", "介紹貴賓、會長致詞、理事長致詞、創會長致詞", "talk"], ["13:45", "14:15", "會員大會", "主席：江德利 會長　主持：梁群儒 秘書長", "meet"], ["14:15", "14:25", "當選證書與會長交接", "頒發新任會長當選證書、會長交接、IAA 會旗交接", "award"], ["14:25", "14:50", "卸任感謝", "卸任會長感謝狀與感言、第三屆長發會委員／會務幹部／各社召集人感謝狀", "award"], ["14:50", "15:15", "新任會長致詞與聘書", "新任會長致詞、第四屆長發會委員／會務幹部／各社召集人聘書、新會員入會禮", "award"], ["15:15", "15:30", "中場休息", "午茶休息及聯誼", "tea"], ["15:30", "16:20", "年度交接與新會友自我介紹", "2027 年 IAA 活動介紹、新會友自我介紹", "talk"], ["16:20", "16:30", "會友串接系統示範", "2027 會友串接系統示範　梁群儒 秘書長", "demo"], ["16:30", "17:30", "專題演講", "講師：邱重威　「企業邁向獲投之路 與 募資資源」　含 Q & A", "talk"], ["17:30", "17:45", "活動總結與大合照", "致詞勉勵、承辦單位感謝狀、2027 幹部團隊致謝、活動合照", "photo"], ["17:45", "19:15", "圓滿落幕與晚宴", "晚宴依桌次入座", "meal"]];
+const DAY = "2026-12-04";
+const SHEET = "1mNXScGB7Gn3wE32R8zFa1B0VhOSbty8J7hEYfAQHHJY";
+const MAP = "https://www.google.com/maps/search/?api=1&query=%E8%87%BB%E6%84%9B%E8%8A%B1%E5%9C%92%E9%A3%AF%E5%BA%97%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E7%83%8F%E6%97%A5%E5%8D%80%E9%AB%98%E9%90%B5%E8%B7%AF%E4%B8%89%E6%AE%B5168%E8%99%9F", BASE = "https://ericliang680928.github.io/IAA/";
+const DEMO = (new URLSearchParams(location.search)).get("demo");
+function now(){ return DEMO ? new Date(DEMO) : new Date(); }
 function pad(n){ return String(n).padStart(2,"0"); }
+function dt(hm){ return new Date(DAY+"T"+hm+":00+08:00"); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+let REG = null, REGFAIL = false;
 
-/* ── 身份下拉 ── */
-let curId = "";
-const idSel = document.getElementById("idSel");
-IDS.forEach(id=>{
-  const o=document.createElement("option"); o.value=id; o.textContent=id; idSel.appendChild(o);
-});
-idSel.onchange = ()=>{ curId = idSel.value; fillNames(); };
-const sel = document.getElementById("nameSel");
-function fillNames(){
-  if(!curId){ sel.innerHTML='<option value="">請先選擇身份</option>'; sel.disabled=true; renderPersonal(); return; }
-  const list = P.filter(p=>p.identity===curId);
-  sel.innerHTML = '<option value="">— 請選擇 —</option>' +
-    list.map(p=>`<option value="${p.name}">${p.name}${p.club?'（'+p.club+'）':''}</option>`).join("");
-  sel.disabled = list.length===0;
-  if(list.length===0) sel.innerHTML = '<option value="">本次無此身份人員，請洽承辦團隊</option>';
-  renderPersonal();
+/* 報名表（交通、用餐）即時讀取 */
+function loadSheet(){
+  const name="__gv"+Date.now(), sc=document.createElement("script");
+  const tm=setTimeout(function(){ if(REG===null){ REGFAIL=true; renderPersonal(); } },12000);
+  window[name]=function(res){
+    clearTimeout(tm);
+    try{
+      const t=res.table, H=t.cols.map(function(c){return (c.label||"").trim();});
+      let rows=t.rows.map(function(r){return r.c.map(function(c){return c&&c.v!=null?String(c.v):"";});});
+      let hd=H;
+      if(hd.indexOf("姓名")<0){ const k=rows.findIndex(function(r){return r.indexOf("姓名")>=0&&r.indexOf("報名")>=0;}); if(k>=0){hd=rows[k].map(function(x){return x.trim();}); rows=rows.slice(k+1);} }
+      const ci=function(f){ return hd.findIndex(f); };
+      const cWho=ci(function(x){return x==="姓名";}), cSt=ci(function(x){return x==="報名";}), cTr=ci(function(x){return x==="交通方式";}),
+        cLu=ci(function(x){return x.indexOf("午餐")>=0||x.indexOf("中餐")>=0;}), cDi=ci(function(x){return x.indexOf("晚餐")>=0;}),
+        cG=ci(function(x){return x==="來賓姓名";}), cS=ci(function(x){return x==="工作人員姓名";});
+      const out=[];
+      rows.forEach(function(r){
+        if((r[cSt]||"").indexOf("參加")<0) return;
+        const nm=((cG>=0&&r[cG])||(cS>=0&&r[cS])||r[cWho]||"").replace(/\s/g,"");
+        if(nm) out.push({nm:nm, tr:r[cTr]||"", lu:cLu>=0?(r[cLu]||""):"", di:cDi>=0?(r[cDi]||""):""});
+      });
+      REG=out;
+    }catch(e){ REGFAIL=true; }
+    renderPersonal();
+  };
+  sc.onerror=function(){ clearTimeout(tm); REGFAIL=true; renderPersonal(); };
+  sc.src="https://docs.google.com/spreadsheets/d/"+SHEET+"/gviz/tq?tqx=out:json;responseHandler:"+name+"&sheet="+encodeURIComponent("回")+"&_="+Date.now();
+  document.body.appendChild(sc);
 }
-sel.onchange = renderPersonal;
+function regOf(n){
+  if(REG===null) return null;
+  const k=n.replace(/\s/g,"");
+  return REG.find(function(r){return r.nm===k;}) || REG.find(function(r){return r.nm.indexOf(k)===0;}) || null;
+}
+function mealChip(v){
+  if(v.indexOf("素")>=0) return '<span class="chip" style="background:#eef6d8;color:#5d6b10">🥬 素食</span>';
+  if(v.indexOf("葷")>=0) return '<span class="chip">🍱 葷食</span>';
+  return '<span class="chip" style="background:#f1f2f6;color:#5b6473">不用餐</span>';
+}
 
-function mealChip(m){
-  if(m==="素食") return '<span class="chip veg">素　食</span>';
-  if(m==="不用餐") return '<span class="chip no">不用餐</span>';
-  return '<span class="chip meat">葷食</span>';
+const idSel=document.getElementById("idSel"), nameSel=document.getElementById("nameSel");
+UNITS.forEach(function(u){ const o=document.createElement("option"); o.value=u; o.textContent=u; idSel.appendChild(o); });
+function fillNames(u, keep){
+  nameSel.innerHTML="";
+  if(u===""){ nameSel.disabled=true; nameSel.innerHTML='<option value="">請先選擇社別</option>'; return; }
+  const list=P.filter(function(p){return p.u===u;}).sort(function(a,b){return a.n.localeCompare(b.n,"zh-Hant");});
+  nameSel.disabled=false;
+  nameSel.innerHTML='<option value="">— 請選擇姓名（'+list.length+' 位）—</option>'+list.map(function(p){return '<option value="'+esc(p.n)+'">'+esc(p.n)+(p.o?"　"+esc(p.o):"")+'</option>';}).join("");
+  if(keep) nameSel.value=keep;
 }
+idSel.onchange=function(){ fillNames(idSel.value); try{localStorage.removeItem("iaa1204n");}catch(e){} renderPersonal(); };
+nameSel.onchange=function(){ try{localStorage.setItem("iaa1204u",idSel.value);localStorage.setItem("iaa1204n",nameSel.value);}catch(e){} renderPersonal(); };
+try{
+  const su=localStorage.getItem("iaa1204u"), sn=localStorage.getItem("iaa1204n");
+  if(su && UNITS.indexOf(su)>=0){ idSel.value=su; fillNames(su, sn||""); }
+}catch(e){}
 
 function renderPersonal(){
-  const box = document.getElementById("personal");
-  const name = sel.value;
-  if(!name){ box.innerHTML = '<div class="card"><div class="empty">↑ 選擇身份與姓名後<br>這裡會顯示您的集合時間、交通與用餐資訊</div></div>'; return; }
-  const p = P.find(x=>x.name===name && x.identity===curId);
-  if(!p){ box.innerHTML=""; return; }
-
-  const hsr = p.transport==="高鐵";
-  const meet = p.late
-   ? `<div class="meet">
-        <div class="lbl">🕑 抵達時間</div>
-        <div class="tm">${p.late}</div>
-        <div class="pl">${mapBtn(p.lateplace)}</div>
-        <div class="note">${p.latenote}<br><b>不必到高鐵站，也不用參加上午行程</b>；建議提早 10–15 分抵達。</div>
-      </div>`
-   : hsr
-   ? `<div class="meet">
-        <div class="lbl">🚄 集合時間</div>
-        <div class="tm">10:00</div>
-        <div class="pl">${mapBtn("嘉義高鐵站")}</div>
-        <div class="note">建議 09:45 前抵達，交通組將於出口處舉牌接待。<br>清點人數後即發車前往南部科學園區。</div>
-      </div>`
-   : `<div class="meet">
-        <div class="lbl">🚗 抵達時間</div>
-        <div class="tm">10:50</div>
-        <div class="pl">${mapBtn("南部科學園區管理局")}</div>
-        <div class="note">自行開車者<b>不必到高鐵站</b>，請直接前往南科管理局。<br>建議 <b>10:35–10:40</b> 抵達，預留停車與入場時間。</div>
-      </div>`;
-
-  const carHtml = hsr ? "" : `
-    <div class="grp o">🚗 車輛資訊</div>
-    <div class="pgrid">
-      <div class="pcell${p.riders.length?"":" full"}"><div class="k">車牌號碼</div><div class="v big">${p.plate||"—"}</div></div>
-      ${p.riders.length?`<div class="pcell"><div class="k">同車夥伴</div><div class="v">${p.riders.map(r=>'<span class="rider">'+r+'</span>').join("")}</div></div>`:""}
-    </div>`;
-
-  box.innerHTML = `
-  <div class="card">
-    <h3 class="serif">👋 ${p.name} 您好</h3>
-    <div class="who">${[p.identity,p.role,p.club].filter(Boolean).join(" · ")}</div>
-
-    <div class="grp o">🚌 交通與集合</div>
-    ${meet}
-    ${carHtml}
-
-    <div class="grp t">🍽️ 用餐</div>
-    <div class="pgrid">
-      <div class="pcell"><div class="k">午餐　12:00–12:50</div><div class="v">${mealChip(p.lunch)}</div><div class="sm">${mapInline("南科公會")}自助餐</div></div>
-      <div class="pcell"><div class="k">晚宴　17:40–19:00</div><div class="v">${mealChip(p.dinner)}</div><div class="sm">${mapInline("南科贊美酒店")}</div></div>
-    </div>
-
-    <div class="grp">🚄 回程資訊</div>
-    <div class="pgrid">
-      <div class="pcell full"><div class="k">19:00 發車　送回嘉義高鐵站</div>
-        <div class="v" style="font-size:1rem">南下 0849 次　嘉義 19:55 發<br>北上 0854 次　嘉義 20:00 發</div>
-        <div class="sm">班次不同者請於晚宴前告知交通組登記。</div></div>
-    </div>
-  </div>`;
+  const box=document.getElementById("personal"), p=P.find(function(x){return x.n===nameSel.value && x.u===idSel.value;});
+  if(p===undefined){ box.innerHTML = idSel.value ? "" : '<div class="empty">請先選擇社別與姓名 ☝️<br>找不到自己的名字，請洽現場報到處。</div>'; return; }
+  const r=regOf(p.n);
+  const hsr = r && r.tr.indexOf("高鐵")>=0, car = r && r.tr.indexOf("開車")>=0;
+  let trans;
+  if(REG===null && REGFAIL===false) trans='<div class="pcell full"><div class="k">交通方式</div><div class="v" style="font-size:1rem">讀取報名資料中…</div></div>';
+  else if(hsr) trans='<div class="pcell full"><div class="k">您登記：搭乘高鐵至台中站</div><div class="v" style="font-size:1.02rem">出站後步行約 5–10 分鐘到飯店</div><div class="sm">本次不提供高鐵接駁。<a class="maplink" href="'+BASE+'20261204/walk/" target="_blank" rel="noopener">看步行引導 ›</a></div></div>';
+  else if(car) trans='<div class="pcell full"><div class="k">您登記：自行開車</div><div class="v" style="font-size:1.02rem">請直接開到臻愛花園飯店</div><div class="sm">停車請依飯店現場指引；建議提早 10–15 分鐘抵達。</div></div>';
+  else trans='<div class="pcell full"><div class="k">交通方式</div><div class="v" style="font-size:1.02rem">高鐵台中站步行約 5–10 分鐘，或自行開車</div><div class="sm">本次不提供高鐵接駁。</div></div>';
+  let dinner, lunch="";
+  if(r){
+    dinner=mealChip(r.di);
+    if(r.lu) lunch='<div class="pcell"><div class="k">午餐（已登記）</div><div class="v">'+mealChip(r.lu)+'</div><div class="sm">時間地點依工作群組通知</div></div>';
+  } else if(REG===null && REGFAIL===false) dinner='<span class="sm">讀取中…</span>';
+  else dinner='<span class="sm">請洽現場報到處確認</span>';
+  const noDinner = r && r.di.indexOf("葷")<0 && r.di.indexOf("素")<0;
+  const tb = p.tb ? '第 '+p.tb+' 桌' : (noDinner ? '不用餐' : '安排中');
+  box.innerHTML='<div class="card">'
+   +'<h3 class="serif">'+esc(p.n)+'</h3>'
+   +'<div class="who">'+esc([p.u,p.o].filter(Boolean).join("　·　"))+'</div>'
+   +'<div class="grp">📍 報到</div>'
+   +'<div class="pgrid"><div class="pcell full"><div class="k">13:00 開始報到　·　13:30 開幕</div>'
+   +'<div class="v"><a class="mapbtn" href="'+MAP+'" target="_blank" rel="noopener">📍 臻愛花園飯店 2 樓維多利亞廳<span class="go">導航 ›</span></a></div>'
+   +'<div class="sm">台中市烏日區高鐵路三段 168 號（台中高鐵站旁）</div></div></div>'
+   +'<div class="grp">💺 我的座位</div>'
+   +'<div class="seatrow">'
+   +'<div class="seatbox"><div class="k">午場　會員大會</div><div class="big">'+esc(p.seat||"安排中")+'</div><div class="sm">'+(p.vip?(p.vip===p.seat?"貴賓席":"另有貴賓席 "+esc(p.vip)):"第幾排－第幾號")+'</div></div>'
+   +'<div class="seatbox n"><div class="k">晚宴　17:45</div><div class="big">'+tb+'</div><div class="sm">'+(p.tb?"依桌次入座":(noDinner?"已登記不用餐":"請洽現場服務台"))+'</div></div>'
+   +'</div>'
+   +'<div class="sm" style="margin-top:8px"><a class="maplink" href="'+BASE+'20261204/seat/" target="_blank" rel="noopener">看座位圖 ›</a></div>'
+   +'<div class="grp">🚗 交通</div><div class="pgrid">'+trans+'</div>'
+   +'<div class="grp t">🍽️ 用餐</div><div class="pgrid">'+lunch
+   +'<div class="pcell'+(lunch?"":" full")+'"><div class="k">晚宴　17:45–19:15</div><div class="v">'+dinner+'</div></div></div>'
+   +'</div>';
 }
 
-/* ── 即時狀態 ── */
 function curIdx(t){ for(let i=0;i<SCHEDULE.length;i++){ if(t>=dt(SCHEDULE[i][0])&&t<dt(SCHEDULE[i][1])) return i; } return -1; }
 function nextIdx(t){ for(let i=0;i<SCHEDULE.length;i++){ if(t<dt(SCHEDULE[i][0])) return i; } return -1; }
-
 function renderLive(){
   const t=now(), box=document.getElementById("liveBox");
   const start=dt(SCHEDULE[0][0]), end=dt(SCHEDULE[SCHEDULE.length-1][1]);
   if(t<start){
     const ms=start-t, h=Math.floor(ms/3600000), d=Math.floor(h/24), m=Math.floor(ms%3600000/60000);
-    box.innerHTML=`<div class="live pre"><span class="tag"><span class="dot"></span>活動尚未開始</span>
-      <h2 class="serif">明天見！南科創新參訪</h2>
-      <div class="time">9/4（五）10:00 嘉義高鐵站集合　·　${d>=1?"約 "+d+" 天 "+(h%24)+" 小時後":"約 "+h+" 小時 "+m+" 分後"}</div></div>`;
+    box.innerHTML='<div class="live pre"><span class="tag"><span class="dot"></span>活動尚未開始</span>'
+      +'<h2 class="serif">'+(d>=1?"會員大會見！":"今天見！會員大會")+'</h2>'
+      +'<div class="time">12/4（五）13:00 報到　·　'+(d>=1?"約 "+d+" 天 "+(h%24)+" 小時後":"約 "+h+" 小時 "+m+" 分後")+'</div></div>';
   } else if(t>=end){
-    box.innerHTML=`<div class="live done"><span class="tag"><span class="dot"></span>活動圓滿結束</span>
-      <h2 class="serif">感謝您的參與！</h2>
-      <div class="time">期待下次相會　·　2026/12/4 會員大會</div></div>`;
+    box.innerHTML='<div class="live done"><span class="tag"><span class="dot"></span>活動圓滿結束</span>'
+      +'<h2 class="serif">感謝您的參與！</h2><div class="time">期待下次相會　·　2027/3/5 第四屆第一次例會</div></div>';
   } else {
-    const i=curIdx(t), n=nextIdx(t);
-    const c=i>=0?SCHEDULE[i]:null;
-    box.innerHTML=`<div class="live"><span class="tag"><span class="dot"></span>${c?"進行中":"移動／空檔"}</span>
-      <h2 class="serif">${c?c[2]:"下一站準備中"}</h2>
-      <div class="time">${c?c[0]+"–"+c[1]+(c[3]?"　·　"+c[3]:""):""}</div>
-      ${n>=0?`<div class="time" style="margin-top:6px;opacity:.75">下一段　${SCHEDULE[n][0]}　${SCHEDULE[n][2]}</div>`:""}</div>`;
+    const i=curIdx(t), n=nextIdx(t), c=i>=0?SCHEDULE[i]:null;
+    box.innerHTML='<div class="live"><span class="tag"><span class="dot"></span>'+(c?"進行中":"空檔")+'</span>'
+      +'<h2 class="serif">'+(c?c[2]:"下一段準備中")+'</h2>'
+      +'<div class="time">'+(c?c[0]+"–"+c[1]:"")+'</div>'
+      +(n>=0?'<div class="time" style="margin-top:6px;opacity:.75">下一段　'+SCHEDULE[n][0]+'　'+SCHEDULE[n][2]+'</div>':"")+'</div>';
   }
 }
-
+let TLKEY="";
 function renderTL(){
   const t=now(), box=document.getElementById("tlBox"), i=curIdx(t);
-  const ICO = {bus:"🚌", talk:"🎤", meal:"🍽️", photo:"📸", visit:"🏭"};
-  box.innerHTML = SCHEDULE.map((s,k)=>{
+  const key=i+"|"+SCHEDULE.filter(function(s){return t>=dt(s[1]);}).length;
+  if(key===TLKEY) return; TLKEY=key;
+  const ICO={reg:"📝", talk:"🎤", meet:"🏛️", award:"🏅", tea:"☕", demo:"📱", photo:"📸", meal:"🍽️"};
+  box.innerHTML=SCHEDULE.map(function(s,k){
     const cls = k===i ? "now" : (t>=dt(s[1]) ? "past" : "");
-    const tag = k===i ? `<span class="nowtag">進行中</span>` : "";
-    return `<div class="tl-item ${cls}"><div class="tl-dot"></div>
-      <div class="tl-time">${s[0]} – ${s[1]}${tag}</div>
-      <div class="tl-body">
-        <div class="tl-venue">${ICO[s[4]]||"·"} ${s[2]}</div>
-        ${s[3] ? `<div class="tl-desc">${mapInline(s[3])}</div>` : ""}
-      </div></div>`;
+    return '<div class="tl-item '+cls+'"><div class="tl-dot"></div>'
+      +'<div class="tl-time">'+s[0]+' – '+s[1]+(k===i?'<span class="nowtag">進行中</span>':"")+'</div>'
+      +'<div class="tl-body"><div class="tl-venue">'+(ICO[s[4]]||"·")+' '+s[2]+'</div>'
+      +(s[3]?'<div class="tl-desc">'+s[3]+'</div>':"")+'</div></div>';
   }).join("");
 }
-
-var NAVLINKS = [["#me","me"],["#timeline","timeline"],["#preview","preview"]];
+var NAVLINKS=[["#me","me"],["#timeline","timeline"],["#links","links"],["#preview","preview"]];
 function spy(){
-  var y = window.scrollY + 70, cur = "#me";
-  NAVLINKS.forEach(function(pair){
-    var el = document.getElementById(pair[1]);
-    if (el && el.offsetTop <= y) cur = pair[0];
-  });
-  // 最後一段在頁尾，捲到底也追不上 offsetTop：捲到底就算它
-  if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 8) cur = "#preview";
-  document.querySelectorAll("nav a").forEach(function(a){
-    a.classList.toggle("on", a.getAttribute("href") === cur);
-  });
+  var y=window.scrollY+70, cur="#me";
+  NAVLINKS.forEach(function(pair){ var el=document.getElementById(pair[1]); if(el && el.offsetTop<=y) cur=pair[0]; });
+  if(window.innerHeight+window.scrollY>=document.body.scrollHeight-8) cur="#preview";
+  document.querySelectorAll("nav a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("href")===cur); });
 }
 window.addEventListener("scroll", spy, {passive:true});
-
 function tick(){
-  const d=now();
-  spy();
-  document.getElementById("clock").textContent =
-    `${d.getFullYear()}/${pad(d.getMonth()+1)}/${pad(d.getDate())}　${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  const d=now(); spy();
+  document.getElementById("clock").textContent=d.getFullYear()+"/"+pad(d.getMonth()+1)+"/"+pad(d.getDate())+"　"+pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds());
   renderLive(); renderTL();
 }
-renderPersonal(); tick(); setInterval(tick,1000);
+renderPersonal(); tick(); setInterval(tick,1000); loadSheet();
 </script>
 <div data-mlj-credit style="text-align:center;font-size:12px;line-height:1.6;color:#8a93a6;padding:14px 16px 18px;font-family:'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif">由 <a href="https://lin.ee/spzzwQc" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">米樂家數位資訊部</a> 製作</div>
 <style>@media print{[data-mlj-credit]{display:none}}</style><script>try{if(window.top!==window){var c=document.querySelector("[data-mlj-credit]");if(c){c.style.display="none";}}}catch(e){}</script>
