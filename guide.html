@@ -135,6 +135,18 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
 .lk .go{margin-left:auto;color:var(--teal);font-size:1.2rem}
 .nav-inner{overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
 @media(max-width:420px){nav a{padding:7px 8px;font-size:.9rem}}
+
+.seatrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.seatbox{border-radius:12px;padding:14px 10px;text-align:center;background:#f0fbfa;border:2px solid var(--teal)}
+.seatbox.n{background:#fdf0f8;border-color:var(--magenta)}
+.seatbox .k{font-size:.9rem;color:var(--gray);font-weight:700}
+.seatbox .big{font-family:'Noto Serif TC',serif;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.25;margin-top:2px}
+.seatbox .sm{font-size:.85rem;color:var(--gray)}
+.lk{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 16px;margin-bottom:10px;text-decoration:none;color:var(--navy);box-shadow:0 1px 10px rgba(18,38,71,.06);border-left:4px solid var(--teal);font-weight:700;font-size:1.08rem}
+.lk .ic{font-size:1.5rem;flex-shrink:0}.lk .d{display:block;font-size:.88rem;font-weight:400;color:var(--gray)}
+.lk .go{margin-left:auto;color:var(--teal);font-size:1.2rem}
+.nav-inner{overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
+@media(max-width:420px){nav a{padding:7px 8px;font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -329,7 +341,7 @@ function renderPersonal(){
    +'<div class="sm">台中市烏日區高鐵路三段 168 號（台中高鐵站旁）</div></div></div>'
    +'<div class="grp">💺 我的座位</div>'
    +'<div class="seatrow">'
-   +'<div class="seatbox"><div class="k">午場　會員大會</div><div class="big">'+esc(p.seat||"安排中")+'</div><div class="sm">'+(p.vip?(p.vip===p.seat?"貴賓席":"另有貴賓席 "+esc(p.vip)):"第幾排－第幾號")+'</div></div>'
+   +'<div class="seatbox"><div class="k">午場　會員大會</div><div class="big">'+esc(p.seat||"安排中")+'</div><div class="sm">'+(p.vip?(p.vip===p.seat?"會議長官桌":"另有會議長官桌 "+esc(p.vip)):"第幾排－第幾號")+'</div></div>'
    +'<div class="seatbox n"><div class="k">晚宴　17:45</div><div class="big">'+tb+'</div><div class="sm">'+(p.tb?"依桌次入座":(noDinner?"已登記不用餐":"請洽現場服務台"))+'</div></div>'
    +'</div>'
    +'<div class="sm" style="margin-top:8px"><a class="maplink" href="'+BASE+'20261204/seat/" target="_blank" rel="noopener">看座位圖 ›</a></div>'
