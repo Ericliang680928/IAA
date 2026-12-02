@@ -1,33 +1,36 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk5-->
+<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk6-->
 <title>2026 IAA 年會・步行引導動畫｜高鐵台中站 → 臻愛花園飯店</title>
 <meta name="description" content="IAA 第四屆第一次會員大會步行引導：跟著「IAA會員大會」旗幟，從台中高鐵 2 樓路易莎咖啡集合，走到臻愛花園飯店。">
 <style>
 :root{--mag:#B31C83;--navy:#17285A;--org:#D45824;--lime:#BCCA29;--paper:#FFFBF3;--line:#EFE6D6;--ink:#17285A}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#EAF1F4;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","PingFang TC",sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#c{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 .glass{background:rgba(255,251,243,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 10px 28px rgba(23,40,90,.16)}
-#top{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
+#top{position:absolute;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));top:max(10px,env(safe-area-inset-top));border-radius:16px;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between;z-index:5}
 #top h1{margin:0;font-size:15px;line-height:1.25}#top h1 small{display:block;font-weight:600;font-size:12px;color:#5A6178;margin-top:2px}
 #top a{font-size:12px;font-weight:700;color:var(--mag);text-decoration:none;white-space:nowrap}
-#cap{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));border-radius:16px;padding:10px 14px;z-index:5;max-width:560px;margin:0 auto}
+#cap{position:absolute;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(76px + env(safe-area-inset-bottom));border-radius:16px;padding:10px 14px;z-index:5;max-width:560px;margin:0 auto}
 #cap b{display:block;font-size:15px}#cap span{font-size:12.5px;color:#5A6178;line-height:1.5}
-#bar{position:fixed;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));border-radius:16px;padding:8px 10px;display:flex;gap:8px;align-items:center;z-index:5;max-width:560px;margin:0 auto}
+#bar{position:absolute;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));border-radius:16px;padding:8px 10px;display:flex;gap:8px;align-items:center;z-index:5;max-width:560px;margin:0 auto}
 button{font:700 13px inherit;font-family:inherit;min-height:44px;min-width:44px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--navy);padding:0 12px;cursor:pointer}
 button.p{background:var(--mag);color:#fff;border-color:var(--mag)}button[aria-pressed=true]{background:var(--navy);color:#fff}
 #prog{flex:1;height:8px;border-radius:99px;background:#E7DFCF;overflow:hidden;min-width:60px}#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--org),var(--mag))}
 #dist{font:700 12px ui-monospace,Menlo,monospace;min-width:74px;text-align:right}
-#attr{position:fixed;right:6px;top:calc(72px + env(safe-area-inset-top));font-size:10px;color:#6b6b6b;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;z-index:4}
-#load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;background:#EAF1F4;z-index:9}
-</style></head><body>
-<canvas id="c"></canvas>
+#attr{position:absolute;right:6px;top:calc(72px + env(safe-area-inset-top));font-size:10px;color:#6b6b6b;background:rgba(255,255,255,.75);padding:2px 6px;border-radius:6px;z-index:4}
+#load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:700;background:#EAF1F4;z-index:9}
+
+#wrap{position:fixed;inset:0;display:flex;background:#EAF1F4}#left{flex:1 1 50%;position:relative;min-width:0;border-right:2px solid #fff}#left iframe{position:absolute;inset:0;width:100%;height:100%;border:0}#left .tag,#right .tag{position:absolute;left:10px;top:10px;z-index:3;background:rgba(255,251,243,.94);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12px;font-weight:700;color:var(--navy);box-shadow:0 4px 12px rgba(23,40,90,.15)}#right{flex:1 1 50%;position:relative;min-width:0;overflow:hidden}
+@media(max-width:760px){#wrap{flex-direction:column}#left{flex:0 0 34%;border-right:0;border-bottom:2px solid #fff}#right{flex:1 1 auto}#top h1 small{display:none}}</style></head><body>
+<div id="wrap"><div id="left"><span class="tag">路線平面圖・Google 地圖（步行）</span><iframe title="Google 地圖步行路線" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?saddr=24.1118968,120.6156889&daddr=24.1177889,120.6154277&dirflg=w&hl=zh-TW&output=embed"></iframe></div><div id="right"><canvas id="c"></canvas>
 <div id="load">載入地圖與動畫中…</div>
 <div id="top" class="glass"><h1>2026 IAA 年會・步行引導<small>台中高鐵 2 樓路易莎咖啡 → 臻愛花園飯店（約 800 公尺・步行約 12 分鐘）</small></h1><a href="../">返回年會頁</a></div>
 <div id="attr">地圖 © OpenStreetMap contributors</div>
 <div id="cap" class="glass"><b id="ct">在高鐵 2 樓路易莎咖啡集合</b><span id="cs">跟著「IAA會員大會」旗幟走，不用自己找路。</span></div>
 <div id="bar" class="glass"><button id="pl" class="p" aria-label="播放或暫停">⏸</button><button id="rp" aria-label="重播">↺</button><button id="sp" aria-label="速度">1×</button><button id="cm" aria-label="視角">跟隨</button><div id="prog"><i id="pi"></i></div><div id="dist">0 / 798 m</div></div>
+</div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
@@ -47,7 +50,7 @@ const S=new THREE.Scene();S.background=new THREE.Color(0xEAF1F4);S.fog=new THREE
 const cam=new THREE.PerspectiveCamera(50,1,1,3000);
 S.add(new THREE.HemisphereLight(0xffffff,0xb9c7a0,.95));const sun=new THREE.DirectionalLight(0xfff1d6,.7);sun.position.set(-120,220,80);S.add(sun);
 const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.05;ctl.minDistance=20;ctl.maxDistance=1400;
-function size(){R.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}addEventListener('resize',size);size();
+const RT=document.getElementById('right');function size(){const w=RT.clientWidth||innerWidth,h=RT.clientHeight||innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener('resize',size);if(window.ResizeObserver)new ResizeObserver(size).observe(RT);size();
 
 /* ---- 底圖：OSM 圖磚（載入失敗則退回純色地面） ---- */
 const bg=new THREE.Mesh(new THREE.PlaneGeometry(3000,3000),new THREE.MeshLambertMaterial({color:0xDDE7C8}));bg.rotation.x=-Math.PI/2;bg.position.y=-.5;S.add(bg);
