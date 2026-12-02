@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache"><!--build:g1-->
+<title>2026 IAA 年會・步行引導（Google 地圖版）</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:"Noto Sans TC",system-ui,sans-serif;background:#0b1020;color:#1d2433}
+#top{position:absolute;left:0;right:0;top:0;height:46px;z-index:5;background:#1F2A5C;color:#fff;display:flex;align-items:center;gap:10px;padding:0 12px}
+#top h1{font-size:15px;margin:0}#top a{color:#cfe0ff;font-size:12.5px;margin-left:auto;text-decoration:none}
+#map{position:absolute;left:0;top:46px;bottom:0;width:42%}#pano{position:absolute;left:42%;right:0;top:46px;bottom:0;border-left:2px solid #fff}
+.tag{position:absolute;z-index:4;top:54px;background:rgba(31,42,92,.85);color:#fff;font-size:12px;padding:3px 10px;border-radius:12px}
+#mt{left:8px}#pt{left:calc(42% + 10px)}
+#nav{position:absolute;z-index:4;left:8px;top:84px;background:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 2px 8px #0004;font-size:13px}
+#nav b{font-size:20px;color:#1a73e8;margin-right:8px}#nav button{margin-left:8px;border:1px solid #1a73e8;background:#fff;color:#1a73e8;border-radius:12px;padding:2px 10px}
+#cap{position:absolute;z-index:4;left:calc(42% + 10px);right:10px;bottom:70px;background:rgba(255,255,255,.93);border-radius:14px;padding:9px 14px}
+#cap b{display:block;font-size:15px}#cap span{font-size:12.5px;color:#5A6178}
+#bar{position:absolute;z-index:4;left:calc(42% + 10px);right:10px;bottom:12px;background:rgba(255,255,255,.93);border-radius:14px;padding:8px 12px;display:flex;align-items:center;gap:8px}
+#bar button,#bar select{font-size:15px;border:1px solid #c8cfe6;background:#fff;border-radius:10px;padding:4px 10px}
+#bar input{flex:1}#dist{font-size:12px;color:#5A6178;min-width:64px;text-align:right}
+#err{position:absolute;z-index:9;inset:60px 20px auto 20px;background:#fff3cd;padding:14px;border-radius:12px;display:none}
+@media(max-width:760px){#map{width:100%;bottom:auto;height:36%}#pano{left:0;top:calc(46px + 36%);width:100%;border-left:0}#pt{left:10px;top:calc(54px + 36%)}#cap,#bar{left:10px}#cap{bottom:66px}#nav{top:80px}}
+</style></head><body>
+<div id="top"><h1>2026 IAA 年會・步行引導</h1><a href="../">← 動畫版</a></div>
+<div id="map"></div><div id="pano"></div>
+<span class="tag" id="mt">導航地圖（Google）</span><span class="tag" id="pt">步行街景（Google）</span>
+<div id="nav"><b id="nm">12 分鐘</b><span id="nd">800 公尺</span><button id="cm">全覽</button></div>
+<div id="cap"><b id="ct">在高鐵 2 樓路易莎咖啡集合</b><span id="cs">跟著「IAA會員大會」旗幟走，不用自己找路。</span></div>
+<div id="bar"><button id="pp">⏸</button><button id="rs">↺</button><select id="sp"><option value="1">1×</option><option value="2">2×</option><option value=".5">0.5×</option></select><input id="pr" type="range" min="0" max="1000" value="0"><span id="dist">0 m</span></div>
+<div id="err"></div>
+<script>
+const ROUTE=[[120.6156889,24.1118968],[120.615743,24.112004],[120.615812,24.112813],[120.615813,24.112828],[120.615744,24.112833],[120.615789,24.113346],[120.615688,24.113353],[120.615698,24.113457],[120.615729,24.11348],[120.615732,24.113547],[120.615717,24.113575],[120.615731,24.113705],[120.615738,24.113729],[120.615756,24.11375],[120.615749,24.113791],[120.615737,24.113805],[120.615723,24.113819],[120.615715,24.113836],[120.615726,24.113842],[120.615733,24.113889],[120.615744,24.113997],[120.615753,24.114082],[120.615741,24.114085],[120.615731,24.114091],[120.615726,24.114099],[120.615724,24.114108],[120.615771,24.114633],[120.615774,24.114667],[120.615896,24.116011],[120.615905,24.116042],[120.615927,24.116066],[120.615904,24.116087],[120.615911,24.11615],[120.615918,24.116244],[120.615924,24.116312],[120.615768,24.116324],[120.615716,24.116331],[120.615629,24.116369],[120.6156,24.116387],[120.614767,24.116898],[120.614736,24.116917],[120.614446,24.117095],[120.614438,24.117104],[120.614433,24.117115],[120.614435,24.117127],[120.61444,24.117137],[120.614891,24.117818],[120.61503,24.118019]];
+const HOTEL={lat:24.1177889,lng:120.6154277};
+const pts=ROUTE.map(c=>({lat:c[1],lng:c[0]}));
+const KX=111320*Math.cos(24.115*Math.PI/180),KY=110574;
+const seg=[];let L=0;for(let i=1;i<pts.length;i++){const dx=(pts[i].lng-pts[i-1].lng)*KX,dy=(pts[i].lat-pts[i-1].lat)*KY,d=Math.hypot(dx,dy);seg.push({a:pts[i-1],b:pts[i],d,s0:L});L+=d}
+function at(s){s=Math.max(0,Math.min(L,s));let k=seg.find(g=>s<=g.s0+g.d)||seg[seg.length-1];const t=k.d?(s-k.s0)/k.d:0;return{lat:k.a.lat+(k.b.lat-k.a.lat)*t,lng:k.a.lng+(k.b.lng-k.a.lng)*t}}
+function hd(p,q){const dx=(q.lng-p.lng)*KX,dy=(q.lat-p.lat)*KY;return(Math.atan2(dx,dy)*180/Math.PI+360)%360}
+const CAPS=[[0,'在高鐵 2 樓路易莎咖啡集合','台中社二副張宏銘在這裡等大家，跟著「IAA會員大會」旗幟走。'],[.08,'下樓出站','依現場指標往 1 樓出口，工作人員會帶路。'],[.2,'沿步行道往北走','全程約 800 公尺、步行約 10 分鐘。'],[.7,'接近飯店','前方即將抵達臻愛花園飯店。'],[.97,'抵達臻愛花園飯店','搭電梯到 2F 維多利亞廳報到。']];
+let S=0,playing=true,follow=true,map,pano,me,last=0,lastPano=0;
+function init(){
+ map=new google.maps.Map(document.getElementById('map'),{center:pts[0],zoom:16,mapTypeId:'roadmap',disableDefaultUI:true,zoomControl:true,gestureHandling:'greedy'});
+ new google.maps.Polyline({map,path:pts,strokeColor:'#1a73e8',strokeWeight:6,strokeOpacity:.9});
+ new google.maps.Marker({map,position:pts[0],label:'集',title:'高鐵2樓路易莎咖啡'});
+ new google.maps.Marker({map,position:HOTEL,label:'飯',title:'臻愛花園飯店 2F 維多利亞廳'});
+ me=new google.maps.Marker({map,position:pts[0],icon:{path:google.maps.SymbolPath.FORWARD_CLOSED_ARROW,scale:6,fillColor:'#1a73e8',fillOpacity:1,strokeColor:'#fff',strokeWeight:2,rotation:0},zIndex:9});
+ pano=new google.maps.StreetViewPanorama(document.getElementById('pano'),{position:pts[0],pov:{heading:hd(pts[0],at(30)),pitch:0},zoom:1,disableDefaultUI:true,linksControl:false,clickToGo:false,motionTracking:false,addressControl:false});
+ map.setStreetView(pano);
+ fit();
+ document.getElementById('cm').onclick=()=>{follow=!follow;document.getElementById('cm').textContent=follow?'全覽':'跟隨';if(!follow)fit()};
+ document.getElementById('pp').onclick=e=>{playing=!playing;e.target.textContent=playing?'⏸':'▶'};
+ document.getElementById('rs').onclick=()=>{S=0};
+ document.getElementById('pr').oninput=e=>{S=e.target.value/1000*L};
+ requestAnimationFrame(tick);
+}
+function fit(){const b=new google.maps.LatLngBounds();pts.forEach(p=>b.extend(p));map.fitBounds(b,40)}
+function tick(t){
+ const dt=Math.min(.1,(t-last)/1000||0);last=t;
+ if(playing){S=Math.min(L,S+4*dt*parseFloat(document.getElementById('sp').value));if(S>=L){S=L;}}
+ const p=at(S),q=at(S+25),h=hd(p,q);
+ me.setPosition(p);const ic=me.getIcon();ic.rotation=h;me.setIcon(ic);
+ if(follow){map.setCenter(p);if(map.getZoom()<17)map.setZoom(18)}
+ if(t-lastPano>450){lastPano=t;pano.setPosition(at(S));pano.setPov({heading:hd(at(S),at(S+20)),pitch:0})}
+ const r=S/L;let c=CAPS[0];for(const x of CAPS)if(r>=x[0])c=x;
+ document.getElementById('ct').textContent=c[1];document.getElementById('cs').textContent=c[2];
+ document.getElementById('nm').textContent=Math.max(1,Math.round((L-S)/67))+' 分鐘';
+ document.getElementById('nd').textContent=Math.round(L-S)+' 公尺';
+ document.getElementById('dist').textContent=Math.round(S)+' m';
+ if(document.activeElement.id!=='pr')document.getElementById('pr').value=r*1000;
+ requestAnimationFrame(tick);
+}
+window.gm_authFailure=()=>{const e=document.getElementById('err');e.style.display='block';e.textContent='Google 地圖金鑰驗證失敗，請改看動畫版。'};
+window.init=init;
+</script>
+<script async src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAVCNZtjSD5XxvE2IVs4DwbF9WNC79_99M&callback=init&language=zh-TW&v=weekly"></script>
+</body></html>
