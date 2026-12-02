@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk7-->
+<meta http-equiv="Cache-Control" content="no-cache"><!--build:walk8-->
 <title>2026 IAA 年會・步行引導動畫｜高鐵台中站 → 臻愛花園飯店</title>
 <meta name="description" content="IAA 第四屆第一次會員大會步行引導：跟著「IAA會員大會」旗幟，從台中高鐵 2 樓路易莎咖啡集合走到臻愛花園飯店。左側導航地圖、右側第一人稱步行視角。">
 <style>
@@ -138,7 +138,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  /* AR 箭頭 */
  ars.forEach((a,k)=>{const s=sp+6+k*8-((T*10)%8),v=s<sp+3||s>L-1;a.visible=!v&&!done;if(!v){const r=at(s);a.position.copy(r.p).setY(1.2);a.rotation.set(-Math.PI/2,0,Math.atan2(-r.d.x,-r.d.z))}});
  /* 第一人稱鏡頭：在帶隊同仁後方一點，平視前方 */
- const back=at(Math.max(0,sp-4)),ahead=at(sp+30);const eye=back.p.clone().setY(7.5),look=ahead.p.clone().setY(5);
+ const back=at(Math.max(0,sp-17)),ahead=at(sp+28);const eye=back.p.clone().setY(11),look=ahead.p.clone().setY(3);
  if(!fpP){fpP=eye.clone();fpL=look.clone()}fpP.lerp(eye,.15);fpL.lerp(look,.15);fp.position.copy(fpP);fp.lookAt(fpL);
  /* 導航地圖鏡頭 */
  me.position.x=q.p.x;me.position.z=q.p.z;me.rotation.y=Math.atan2(q.d.x,q.d.z);
@@ -150,7 +150,7 @@ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last
  pi.style.width=(sp/L*100)+'%';di.textContent=Math.round(sp)+' / '+Math.round(L)+' m';
  const rem=Math.max(0,L-sp);nd.textContent=Math.round(rem)+' 公尺';nm.textContent=(rem<8?'已抵達':Math.max(1,Math.round(rem/67))+' 分鐘');caption();
  /* 兩個畫面：左導航圖、右第一人稱 */
- R.setViewport(0,H-LH,LW,LH);R.setScissor(0,H-LH,LW,LH);R.render(S,mc);
+ const fg=S.fog;S.fog=null;R.setViewport(0,H-LH,LW,LH);R.setScissor(0,H-LH,LW,LH);R.render(S,mc);S.fog=fg;
  if(mob){R.setViewport(0,0,RW,RH);R.setScissor(0,0,RW,RH)}else{R.setViewport(LW,0,RW,RH);R.setScissor(LW,0,RW,RH)}
  R.render(S,fp)}
 requestAnimationFrame(frame);
