@@ -32,7 +32,7 @@ nav{position:sticky;top:0;z-index:100;background:rgba(18,38,71,.97);backdrop-fil
 nav a{color:rgba(255,255,255,.7);text-decoration:none;font-size:.95rem;font-weight:500;letter-spacing:.05em;
  padding:7px 11px;white-space:nowrap;border-bottom:2px solid transparent;transition:.2s}
 nav a:hover,nav a.on{color:#fff;border-bottom-color:var(--teal)}
-#me,#timeline,#links,#preview{scroll-margin-top:56px}
+#me,#timeline,#links,#site,#preview{scroll-margin-top:56px}
 .live{background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:#fff;border-radius:14px;
  padding:18px 20px;margin-top:16px;box-shadow:0 6px 24px rgba(18,38,71,.25);border-left:6px solid var(--teal)}
 .live .tag{display:inline-flex;align-items:center;gap:8px;font-size:.9rem;font-weight:700;
@@ -135,42 +135,6 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
 .lk .go{margin-left:auto;color:var(--teal);font-size:1.2rem}
 .nav-inner{overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
 @media(max-width:420px){nav a{padding:7px 8px;font-size:.9rem}}
-
-.seatrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-.seatbox{border-radius:12px;padding:14px 10px;text-align:center;background:#f0fbfa;border:2px solid var(--teal)}
-.seatbox.n{background:#fdf0f8;border-color:var(--magenta)}
-.seatbox .k{font-size:.9rem;color:var(--gray);font-weight:700}
-.seatbox .big{font-family:'Noto Serif TC',serif;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.25;margin-top:2px}
-.seatbox .sm{font-size:.85rem;color:var(--gray)}
-.lk{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 16px;margin-bottom:10px;text-decoration:none;color:var(--navy);box-shadow:0 1px 10px rgba(18,38,71,.06);border-left:4px solid var(--teal);font-weight:700;font-size:1.08rem}
-.lk .ic{font-size:1.5rem;flex-shrink:0}.lk .d{display:block;font-size:.88rem;font-weight:400;color:var(--gray)}
-.lk .go{margin-left:auto;color:var(--teal);font-size:1.2rem}
-.nav-inner{overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
-@media(max-width:420px){nav a{padding:7px 8px;font-size:.9rem}}
-
-.seatrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-.seatbox{border-radius:12px;padding:14px 10px;text-align:center;background:#f0fbfa;border:2px solid var(--teal)}
-.seatbox.n{background:#fdf0f8;border-color:var(--magenta)}
-.seatbox .k{font-size:.9rem;color:var(--gray);font-weight:700}
-.seatbox .big{font-family:'Noto Serif TC',serif;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.25;margin-top:2px}
-.seatbox .sm{font-size:.85rem;color:var(--gray)}
-.lk{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 16px;margin-bottom:10px;text-decoration:none;color:var(--navy);box-shadow:0 1px 10px rgba(18,38,71,.06);border-left:4px solid var(--teal);font-weight:700;font-size:1.08rem}
-.lk .ic{font-size:1.5rem;flex-shrink:0}.lk .d{display:block;font-size:.88rem;font-weight:400;color:var(--gray)}
-.lk .go{margin-left:auto;color:var(--teal);font-size:1.2rem}
-.nav-inner{overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
-@media(max-width:420px){nav a{padding:7px 8px;font-size:.9rem}}
-
-.seatrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
-.seatbox{border-radius:12px;padding:14px 10px;text-align:center;background:#f0fbfa;border:2px solid var(--teal)}
-.seatbox.n{background:#fdf0f8;border-color:var(--magenta)}
-.seatbox .k{font-size:.9rem;color:var(--gray);font-weight:700}
-.seatbox .big{font-family:'Noto Serif TC',serif;font-size:2rem;font-weight:900;color:var(--navy);line-height:1.25;margin-top:2px}
-.seatbox .sm{font-size:.85rem;color:var(--gray)}
-.lk{display:flex;align-items:center;gap:12px;background:#fff;border-radius:12px;padding:15px 16px;margin-bottom:10px;text-decoration:none;color:var(--navy);box-shadow:0 1px 10px rgba(18,38,71,.06);border-left:4px solid var(--teal);font-weight:700;font-size:1.08rem}
-.lk .ic{font-size:1.5rem;flex-shrink:0}.lk .d{display:block;font-size:.88rem;font-weight:400;color:var(--gray)}
-.lk .go{margin-left:auto;color:var(--teal);font-size:1.2rem}
-.nav-inner{overflow-x:auto;scrollbar-width:none}.nav-inner::-webkit-scrollbar{display:none}
-@media(max-width:420px){nav a{padding:7px 8px;font-size:.9rem}}
 </style>
 </head>
 <body>
@@ -209,6 +173,7 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
     <a href="#me">我的資訊</a>
     <a href="#timeline">行程</a>
     <a href="#links">連結</a>
+    <a href="#site">官網</a>
     <a href="#preview">預告</a>
   </div>
 </nav>
@@ -246,6 +211,27 @@ select:disabled{background-color:#f4f5f9;color:#aab;cursor:not-allowed}
     <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/handbook/IAA%E7%AC%AC%E5%9B%9B%E5%B1%86%E7%AC%AC%E4%B8%80%E6%AC%A1%E6%9C%83%E5%93%A1%E5%A4%A7%E6%9C%83%E6%89%8B%E5%86%8A_%E5%85%AC%E9%96%8B%E7%89%88.pdf" target="_blank" rel="noopener"><span class="ic">📖</span><span>會員大會手冊<span class="d">議程、提案、名錄（公開版 PDF）</span></span><span class="go">›</span></a>
     <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/#biz" target="_blank" rel="noopener"><span class="ic">🤝</span><span>商務交流推薦<span class="d">查現場可以優先交流的會友</span></span><span class="go">›</span></a>
     <a class="lk" href="https://ericliang680928.github.io/IAA/20261204/status/" target="_blank" rel="noopener"><span class="ic">🔍</span><span>報名查詢<span class="d">確認報名與用餐登記</span></span><span class="go">›</span></a>
+  </div>
+
+  <div class="sect" id="site">
+    <div class="eyebrow"><span class="ebar" style="background:var(--lime)"></span><span class="etext" style="color:#7d8a12">IAA 官網</span></div>
+    <div class="sect-title serif">認識 IAA 官網首頁</div>
+    <div class="card" style="border-top-color:var(--lime)">
+      <h3 class="serif">創新加速聯盟會（IAA）</h3>
+      <div class="who">IMC 創新獎得獎者的交流與商務連結平台</div>
+      <div class="tl-desc" style="margin-top:10px">會友常用的功能都放在官網首頁，手機點一下就開：</div>
+      <div class="pgrid" style="margin-top:12px">
+        <div class="pcell"><div class="k">👥 會員通訊錄</div><div class="sm">查姓名、公司、產業</div></div>
+        <div class="pcell"><div class="k">🤝 商務配對</div><div class="sm">填「我需要」與「我能提供」</div></div>
+        <div class="pcell"><div class="k">💳 會費回報</div><div class="sm">繳費後回報給財務長</div></div>
+        <div class="pcell"><div class="k">🏝️ 會務群島</div><div class="sm">今年誰在做什麼</div></div>
+        <div class="pcell"><div class="k">📜 會長的話・章程</div><div class="sm">歷屆會長的話、組織章程</div></div>
+        <div class="pcell"><div class="k">📅 活動與回顧</div><div class="sm">年度例會、歷屆活動</div></div>
+        <div class="pcell full"><div class="k">🙋 如何入會・常見問題</div><div class="sm">入會資格、費用與申請步驟，歡迎轉給符合資格的創新獎得獎者</div></div>
+      </div>
+      <div style="margin-top:14px"><a class="mapbtn" href="https://ericliang680928.github.io/IAA/" target="_blank" rel="noopener">🌐 開啟 IAA 官網首頁<span class="go">前往 ›</span></a></div>
+      <div class="sm" style="margin-top:8px">好記的短網址：reurl.cc/Ym2Xl0</div>
+    </div>
   </div>
 
   <div class="sect" id="preview">
@@ -410,7 +396,7 @@ function renderTL(){
       +(s[3]?'<div class="tl-desc">'+s[3]+'</div>':"")+'</div></div>';
   }).join("");
 }
-var NAVLINKS=[["#me","me"],["#timeline","timeline"],["#links","links"],["#preview","preview"]];
+var NAVLINKS=[["#me","me"],["#timeline","timeline"],["#links","links"],["#site","site"],["#preview","preview"]];
 function spy(){
   var y=window.scrollY+70, cur="#me";
   NAVLINKS.forEach(function(pair){ var el=document.getElementById(pair[1]); if(el && el.offsetTop<=y) cur=pair[0]; });
