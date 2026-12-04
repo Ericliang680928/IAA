@@ -134,6 +134,7 @@ h3{margin:20px 0 8px;font-size:14px;letter-spacing:.3em;color:var(--gold);font-w
  </div>
  <div class="hint" id="hint">輸入姓名的任一個字即可查詢；也可直接輸入桌號（例如 10）。</div>
  <div class="list" id="list"></div>
+ <div id="planbox"></div>
  <div class="foot"><span class="g"></span>座位資料更新：<span id="upd"></span><br>如座位有疑問，請洽現場服務台<br>創作／版權所有者：苗栗社 梁群儒／張廖欣儀</div>
 </div>
 <div class="sheet" id="sheet"><div class="sh" id="sh"></div></div>
@@ -181,6 +182,15 @@ function run(reset){ if(reset!==false)LIM=30; const q=norm($('#q').value); $('#x
 $('#q').addEventListener('input',()=>run()); $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){const cs=document.querySelectorAll('#list .card');if(cs.length===1){openP(+cs[0].dataset.i);}$('#q').blur();}});
 $('#x').onclick=()=>{$('#q').value='';run();$('#q').focus();};
 $('#list').onclick=e=>{const m=e.target.closest('#more');if(m){LIM+=40;run(false);return;}const c=e.target.closest('.card');if(c)openP(+c.dataset.i);};
+
+const _run=run;run=function(r){_run(r);updPlan();};
+function updPlan(){const box=$('#planbox'),S=D.sc.noon;if(!box)return;
+ const cs=[...document.querySelectorAll('#list .card')].map(c=>+c.dataset.i);
+ if(!S||!S.plan||!cs.length){box.innerHTML='';return;}
+ let n=0;const rg=cs.map(i=>{const q=D.ps[i].s[0];if(!q||q[0]!==1)return '';const t=S.tables[q[1]];n++;return '<circle cx="'+t.x+'" cy="'+t.y+'" r="54" fill="#C5A36655" stroke="#B51984" stroke-width="7"/>';}).join('');
+ if(!n){box.innerHTML='';return;}
+ box.innerHTML='<h3 style="margin:18px 2px 0;font-size:15px">午場座位平面圖'+(n>1?'（共標出 '+n+' 位）':'')+'</h3><div class="map"><svg viewBox="0 0 '+S.w+' '+S.h+'" xmlns="http://www.w3.org/2000/svg"><image href="'+S.img+'" x="0" y="0" width="'+S.w+'" height="'+S.h+'"/>'+rg+'</svg></div><div style="text-align:center;margin-top:6px"><a href="'+S.img+'" target="_blank" rel="noopener" style="font-size:13px;color:#B51984">開啟大圖（可用手指放大）</a></div>';}
+updPlan();
 let CUR=0,SI=0,FULL=false;
 function openP(i,si){CUR=i;const p=D.ps[i];if(si==null){SI=p.s[NOW][0]!==0?NOW:(p.s[1-NOW][0]!==0?1-NOW:NOW);}else SI=si;FULL=false;draw();$('#sheet').classList.add('on');$('#sheet').scrollTop=0;history.pushState({o:1},'');}
 function close(){ $('#sheet').classList.remove('on'); }
