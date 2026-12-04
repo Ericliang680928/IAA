@@ -218,6 +218,7 @@
     <p class="sub">會友選 2 到 3 位想聊的人，只要填一次；配不到的人，電腦隨機配對。</p>
     <div class="tabs" id="tabs" role="tablist" hidden>
       <button class="tab" role="tab" id="tab-help" aria-selected="false" type="button">說明</button>
+      <button class="tab" role="tab" id="tab-guide" aria-selected="false" type="button">教學使用</button>
       <button class="tab" role="tab" id="tab-member" aria-selected="true" type="button">會友端</button>
       <button class="tab" role="tab" id="tab-admin" aria-selected="false" type="button">主辦端</button>
       <button class="tab" role="tab" id="tab-screen" aria-selected="false" type="button">配對大螢幕</button>
@@ -244,6 +245,74 @@
       <button class="btn ghost" type="button" id="btn-full">全螢幕</button>
     </div>
     <div id="screen-body" class="wrap" style="gap:18px;max-width:none"></div>
+  </section>
+
+  <section id="view-guide" class="wrap" style="gap:16px" hidden>
+    <div class="panel">
+      <h2>先看這裡：整個活動怎麼進行</h2>
+      <p class="hint">系統不需要登入，手機打開同一個網址就能用。</p>
+      <ol class="steps">
+        <li><b>第 1 輪（15 分鐘）：</b>一對一聊天。</li>
+        <li><b>第 2 輪（15 分鐘）：</b>再換一位，一對一聊天。</li>
+        <li><b>自由交流（20 分鐘）：</b>想聊誰就走過去。</li>
+        <li><b>回饋（10 分鐘）：</b>現場隨機抽 5 位，每人分享 2 分鐘。</li>
+      </ol>
+      <p class="hint">這是例會的玩法。會員大會（12/4）只示範操作，不實際配對全場。</p>
+    </div>
+    <div class="panel">
+      <h2>教學一：會友用手機</h2>
+      <ol class="steps">
+        <li>打開這個網址，進「會友端」。</li>
+        <li>先選社別，再選自己的名字，按「我到了，報到」。只有報到的人會被配對。</li>
+        <li>選你的「新創階段」（五選一，選最像你現在的）。也可以補充產品、服務、專長、資源。</li>
+        <li>從名單挑 2 到 3 位想聊的人，用「↑ 往前」「↓ 往後」排順序，按「儲存我的選擇」。只要填一次，兩輪都適用，結算前都可以改。不想選，就按「交給電腦隨機配對」。</li>
+        <li>主辦人結算後，畫面會顯示這一輪的聊天對象、他的公司、階段和最近在忙的事。第 2 輪不用再選。</li>
+      </ol>
+      <p class="hint">畫面沒更新時，等幾秒或重新整理頁面。</p>
+    </div>
+    <div class="panel">
+      <h2>教學二：主辦人操作</h2>
+      <p><b>活動前</b></p>
+      <ol class="steps">
+        <li>到「主辦端」按「主辦登入」。第一次使用會設定密碼，請自己保管。</li>
+        <li>「匯入會友名單」：選 CSV 檔，或從 Excel 複製貼上。欄位是姓名、社別、公司、產業、營業內容、最近在忙什麼、新創階段（社別以外可留空，階段也可由會友自選）。</li>
+        <li>先按「填入範例格式」確認格式，再貼正式名單，按「匯入名單」。重新匯入時，同名會友沿用原編號，報到紀錄不會錯位。</li>
+      </ol>
+      <p><b>活動中</b></p>
+      <ol class="steps">
+        <li>請會友自己報到。沒帶手機的人，主辦人在「報到」區代為報到，也可以用「代為登記」幫他選人。</li>
+        <li>時間到，按「結算第一輪」。第 2 輪直接按「結算第二輪」。重新結算第一輪，會清掉第二輪的結果。</li>
+        <li>投影時打開「配對大螢幕」分頁，按「全螢幕」，會顯示每一輪誰和誰配對。</li>
+      </ol>
+      <p><b>活動後</b></p>
+      <ol class="steps">
+        <li>「匯出配對結果」：檔案含每個人的階段、產品、服務、專長、資源。</li>
+        <li>「配對歸零」：只清空大螢幕上的配對結果，名單、報到和志願都保留。示範或測試完用這個。</li>
+        <li>「歸零」：清掉名單和所有資料，下一場活動前才用，<b>請先匯出</b>。</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h2>教學三：會員大會示範（10 分鐘）</h2>
+      <ol class="steps">
+        <li><b>1 分鐘：</b>說明這是會員大會，今天只示範操作。請大家先掃 QR 進 IAA 首頁。</li>
+        <li><b>3 分鐘：</b>示範會友端：選社別與名字、報到、選階段、選 2 到 3 位志願並排序、儲存。</li>
+        <li><b>3 分鐘：</b>主辦端按「結算第一輪」，切到大螢幕全螢幕，說明互選優先、先選先得。</li>
+        <li><b>2 分鐘：</b>說明第 2 輪、自由交流、回饋抽 5 人。</li>
+        <li><b>1 分鐘：</b>按「配對歸零」，提醒大家日後例會會收到連結。</li>
+      </ol>
+      <p class="hint">示範用的名單請用少量測試名單，不用全體會友。結束後一定要按「配對歸零」。</p>
+    </div>
+    <div class="panel">
+      <h2>常見狀況</h2>
+      <ol class="steps">
+        <li><b>找不到自己的名字：</b>先確認社別選對。名單裡沒有，請主辦人匯入或代為新增。</li>
+        <li><b>手機畫面沒更新：</b>等幾秒或重新整理。</li>
+        <li><b>有人遲到：</b>結算前可以補報到。結算後不會再加入該輪。</li>
+        <li><b>想換志願：</b>結算前重新排序，再按「儲存我的選擇」。</li>
+        <li><b>忘記主辦密碼：</b>請秘書長從資料庫管理端重設，會友資料不受影響。</li>
+      </ol>
+      <p>想知道電腦怎麼配：<a href="rules.html" target="_blank" rel="noopener">給會友看的白話規則說明</a>，或看「說明」分頁。</p>
+    </div>
   </section>
 
   <section id="view-help" class="wrap" style="gap:16px" hidden>
@@ -455,7 +524,7 @@
   }
 
   var S = {
-    db: null, user: null, dl: null, uid: null, admin: false, tab: 'help',
+    db: null, user: null, dl: null, uid: null, admin: false, tab: 'member',
     roster: null, r1: null, r2: null, picks: [],
     loaded: {}, timeout: false, err: '', meId: null,
     checkins: [], screenRound: null, busy: false, confirmReset: false, confirmZero: false, confirmShow: false, confirmImport: false,
@@ -1268,6 +1337,7 @@
     var showAdmin = tab === 'admin';
     $('#view-member').hidden = tab !== 'member';
     $('#view-help').hidden = tab !== 'help';
+    $('#view-guide').hidden = tab !== 'guide';
     $('#view-screen').hidden = tab !== 'screen';
     $('#outer').classList.toggle('big', tab === 'screen');
     document.querySelector('.adm-foot').hidden = tab === 'screen';
@@ -1276,6 +1346,7 @@
     $('#view-admin').hidden = !showAdmin;
     $('#tab-member').setAttribute('aria-selected', String(tab === 'member'));
     $('#tab-help').setAttribute('aria-selected', String(tab === 'help'));
+    $('#tab-guide').setAttribute('aria-selected', String(tab === 'guide'));
     $('#tab-admin').setAttribute('aria-selected', String(showAdmin));
     var b = $('#banner');
     if (!S.db) { b.hidden = false; b.textContent = '無法連線到資料庫，請確認網路後重新整理頁面。'; }
@@ -1328,6 +1399,7 @@
     try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* not allowed here */ }
   });
   $('#tab-help').addEventListener('click', function () { S.tab = 'help'; render(); });
+  $('#tab-guide').addEventListener('click', function () { S.tab = 'guide'; render(); });
   $('#btn-import').addEventListener('click', doImport);
   $('#csv-file').addEventListener('change', function (e) {
     var f = e.target.files && e.target.files[0];
