@@ -127,7 +127,21 @@
   #outer.big { max-width: 1900px; padding-inline: 0; gap: 10px; }
   #outer.big .logo-plate, #outer.big h1, #outer.big .sub, #outer.big .strip-wrap { display: none; }
   #outer.big header { margin: 0; }
-  #view-screen { max-width: none; }
+  #view-screen, #view-wall { max-width: none; }
+  .wall-head { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; }
+  .wall-title { margin: 0; font: 700 clamp(24px, 3vw, 44px)/1.2 var(--font-display); display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+  .wall-count { font: 800 clamp(30px, 4vw, 64px)/1 var(--font-display); color: #B31C83; }
+  .wall-count small { font: 500 clamp(16px, 1.6vw, 24px) var(--font-body); color: var(--muted); margin-left: 6px; }
+  .wall-bar { height: 10px; border-radius: 999px; background: var(--line); overflow: hidden; }
+  .wall-bar i { display: block; height: 100%; background: linear-gradient(90deg, #3EB5B0, #BCCA29, #ECC61B); transition: width .6s; }
+  .wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(120px, 11vw, 190px), 1fr)); gap: 8px; }
+  .tile { border-radius: 14px; padding: 10px 8px; text-align: center; border: 1px solid var(--line); background: var(--surface); color: #9AA3B5; opacity: .55; transition: all .5s; min-width: 0; }
+  .tile { display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+  .tile b { display: block; font: 700 calc(var(--tf, 1) * 20px)/1.25 var(--font-body); overflow-wrap: anywhere; }
+  .tile small { display: block; font-size: calc(var(--tf, 1) * 11.5px); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .tile.on { opacity: 1; color: #1A2A5C; border-color: #ECC61B; background: linear-gradient(145deg, #FFF3B0, #ECC61B 60%, #F4A71D); box-shadow: 0 0 18px 3px rgba(236, 198, 27, .75), inset 0 0 12px rgba(255, 255, 255, .6); }
+  .tile.pop { animation: tpop .9s ease-out; }
+  @keyframes tpop { 0% { transform: scale(.7); box-shadow: 0 0 0 0 rgba(236, 198, 27, 1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
   .screen-bar { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; }
   .screen-title { margin: 0; font: 700 24px/1.2 var(--font-display); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
   .screen-title .time { font: 500 15px var(--font-body); color: var(--muted); }
@@ -227,6 +241,7 @@
       <button class="tab" role="tab" id="tab-member" aria-selected="true" type="button">會友端</button>
       <button class="tab" role="tab" id="tab-admin" aria-selected="false" type="button">主辦端</button>
       <button class="tab" role="tab" id="tab-screen" aria-selected="false" type="button">配對大螢幕</button>
+      <button class="tab" role="tab" id="tab-wall" aria-selected="false" type="button">報到大螢幕</button>
     </div>
   </header>
 
@@ -241,6 +256,15 @@
       <p class="hint" id="who-msg"></p>
     </div>
     <div id="mine" class="wrap" style="gap:14px"></div>
+  </section>
+
+  <section id="view-wall" class="wrap" style="gap:14px" hidden>
+    <div class="wall-head">
+      <h2 class="wall-title">報到牆<span class="wall-count" id="wall-count"></span></h2>
+      <div class="row"><input type="search" id="wall-find" placeholder="找自己的名字" aria-label="找自己的名字" autocomplete="off"><button class="btn ghost" type="button" id="btn-wall-full">全螢幕</button></div>
+    </div>
+    <div class="wall-bar"><i id="wall-prog" style="width:0"></i></div>
+    <div id="wall-body" class="wall-grid"></div>
   </section>
 
   <section id="view-screen" class="wrap" style="gap:18px" hidden>
@@ -290,7 +314,8 @@
       <ol class="steps">
         <li>請會友自己報到。沒帶手機的人，主辦人在「報到」區代為報到，也可以用「代為登記」幫他選人。</li>
         <li>時間到，按「結算第一輪」。第 2 輪直接按「結算第二輪」。重新結算第一輪，會清掉第二輪的結果。</li>
-        <li>投影時打開「配對大螢幕」分頁，按「全螢幕」，會顯示每一輪誰和誰配對。</li>
+        <li>報到時，投影「報到大螢幕」分頁，按「全螢幕」。會友按「我到了，報到」，他的方格就會亮起來，上方顯示已到人數。</li>
+        <li>結算後投影「配對大螢幕」分頁，按「全螢幕」，會顯示每一輪誰和誰配對。</li>
       </ol>
       <p><b>活動後</b></p>
       <ol class="steps">
@@ -1149,6 +1174,45 @@
   function legend() {
     return h('span', { class: 'legend' }, h('i', { class: 'rg-n' }, '北區'), h('i', { class: 'rg-c' }, '中區'), h('i', { class: 'rg-s' }, '南區'));
   }
+  function renderWall() {
+    var body = $('#wall-body'), ms = members(), q = ($('#wall-find').value || '').trim();
+    body.replaceChildren();
+    var inN = 0;
+    if (!S.roster || !ms.length) {
+      $('#wall-count').textContent = '';
+      body.append(h('p', { class: 'note' }, '名單還沒匯入。請主辦人到「主辦端」匯入會友名單。'));
+      $('#wall-prog').style.width = '0';
+      return;
+    }
+    S.wallSeen = S.wallSeen || null;
+    var first = S.wallSeen === null; if (first) S.wallSeen = {};
+    ms.forEach(function (m) {
+      var on = isIn(m.id); if (on) inN++;
+      var cls = 'tile' + (on ? ' on' : '') + (on && !first && !S.wallSeen[m.id] ? ' pop' : '') + (q && m.name.indexOf(q) < 0 ? ' dim' : '');
+      if (on) S.wallSeen[m.id] = 1; else delete S.wallSeen[m.id];
+      var t = h('div', { class: cls }, h('b', {}, m.name), h('small', {}, [m.club, m.company].filter(Boolean).join('・')));
+      if (q && m.name.indexOf(q) >= 0) t.style.outline = '3px solid #B31C83';
+      body.append(t);
+    });
+    var ct = $('#wall-count'); ct.textContent = '';
+    ct.append(h('span', {}, inN + ''), h('small', {}, '／ ' + ms.length + ' 位已報到'));
+    $('#wall-prog').style.width = (ms.length ? Math.round(inN * 100 / ms.length) : 0) + '%';
+    fitWall();
+  }
+  // 電腦／投影：把全部方格縮放到一個畫面放得下，不用捲動；手機維持可捲動
+  function fitWall() {
+    var g = $('#wall-body'), n = g.children.length;
+    if (!n || $('#view-wall').hidden) return;
+    if (window.innerWidth < 900) { g.style.gridTemplateColumns = ''; g.style.gridAutoRows = ''; g.style.removeProperty('--tf'); return; }
+    var top = g.getBoundingClientRect().top + window.scrollY, W = g.clientWidth, H = Math.max(240, window.innerHeight - top - 12), gap = 8, best = null;
+    for (var c = 3; c <= 20; c++) {
+      var rows = Math.ceil(n / c), w = (W - gap * (c - 1)) / c, hh = (H - gap * (rows - 1)) / rows, sc = Math.min(w / 150, hh / 64);
+      if (!best || sc > best.sc) best = { c: c, rows: rows, hh: hh, sc: sc };
+    }
+    g.style.gridTemplateColumns = 'repeat(' + best.c + ', 1fr)';
+    g.style.gridAutoRows = Math.floor(best.hh) + 'px';
+    g.style.setProperty('--tf', Math.max(.6, Math.min(2.2, best.sc)).toFixed(2));
+  }
   function renderScreen() {
     var bar = $('#screen-rounds'), body = $('#screen-body');
     bar.replaceChildren(); body.replaceChildren();
@@ -1347,8 +1411,10 @@
     $('#view-help').hidden = tab !== 'help';
     $('#view-guide').hidden = tab !== 'guide';
     $('#view-screen').hidden = tab !== 'screen';
-    $('#outer').classList.toggle('big', tab === 'screen');
-    document.querySelector('.adm-foot').hidden = tab === 'screen';
+    $('#view-wall').hidden = tab !== 'wall';
+    $('#tab-wall').setAttribute('aria-selected', String(tab === 'wall'));
+    $('#outer').classList.toggle('big', tab === 'screen' || tab === 'wall');
+    document.querySelector('.adm-foot').hidden = tab === 'screen' || tab === 'wall';
     $('#tab-screen').setAttribute('aria-selected', String(tab === 'screen'));
     $('#help-admin').hidden = !S.admin;
     $('#view-admin').hidden = !showAdmin;
@@ -1363,7 +1429,7 @@
     var v = $('#who').value.trim();
     if (S.roster && v && !S.meId) { wm.textContent = '名單裡找不到「' + v + '」，請從清單選擇完整的名字。'; wm.className = 'hint err'; }
     else { wm.textContent = ''; wm.className = 'hint'; }
-    if (showAdmin) renderAdmin(); else if (tab === 'member') renderMember(); else if (tab === 'screen') renderScreen();
+    if (showAdmin) renderAdmin(); else if (tab === 'member') renderMember(); else if (tab === 'screen') renderScreen(); else if (tab === 'wall') renderWall();
   }
 
   /* ---------- boot ---------- */
@@ -1404,6 +1470,13 @@
   $('#tab-admin').addEventListener('click', function () { if (S.admin) { S.tab = 'admin'; render(); } else $('#btn-adm').click(); });
   $('#tab-screen').addEventListener('click', function () { S.tab = 'screen'; render(); });
   $('#btn-full').addEventListener('click', function () {
+    try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* not allowed here */ }
+  });
+  $('#tab-wall').addEventListener('click', function () { S.tab = 'wall'; render(); });
+  window.addEventListener('resize', function () { fitWall(); });
+  document.addEventListener('fullscreenchange', function () { setTimeout(fitWall, 150); });
+  $('#wall-find').addEventListener('input', function () { render(); });
+  $('#btn-wall-full').addEventListener('click', function () {
     try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* not allowed here */ }
   });
   $('#tab-help').addEventListener('click', function () { S.tab = 'help'; render(); });
